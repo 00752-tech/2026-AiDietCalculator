@@ -191,6 +191,17 @@ export default function HomePage() {
             ))}
           </div>
 
+          <div className="mt-8 text-center">
+            <a
+              href="/go/gluco6?src=home_ingredients"
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl border border-[#047857] px-6 py-3 text-sm font-semibold text-[#047857] transition-colors hover:bg-[#047857] hover:text-white"
+            >
+              See the full Gluco6 label →
+            </a>
+          </div>
+
           {/* Cinematic Gluco6 Product Showcase */}
           <div className="mx-auto mt-16 max-w-3xl">
             <div className="mb-6 text-center">

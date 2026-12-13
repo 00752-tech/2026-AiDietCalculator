@@ -119,6 +119,9 @@ export function AffiliateBridge({ calculator, personal }: AffiliateBridgeProps) 
       >
         See the Gluco6 label &amp; ingredients →
       </a>
+      <p className="mt-2 text-xs leading-snug text-[#0F1B2A]/60">
+        Opens the official Gluco6 page, where you can see the label, ingredients and current pricing.
+      </p>
       <p className="mt-3 text-xs leading-snug text-[#0F1B2A]/50">
         Affiliate disclosure: we may earn a commission if you purchase through this link, at no extra cost to you. Talk to your doctor before starting any supplement.
       </p>
