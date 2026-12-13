@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "https://aidietcalculator.com"
 
-const AFFILIATE_OFFER_URL = `${baseUrl}/go/gluco6`
+const AFFILIATE_OFFER_URL = `${baseUrl}/go/gluco6?src=home_offer`
 
 const jsonLd = [
   {
@@ -120,8 +120,10 @@ export default function HomePage() {
             </p>
           </div>
 
+          <DiagnosticTool />
+
           {/* Original Educational VSL */}
-          <div className="mb-10">
+          <div className="mt-10">
             <VideoLightbox
               vimeoId="1241017019"
               vimeoHash="6d3c8473df"
@@ -129,8 +131,6 @@ export default function HomePage() {
               thumbnailAlt="Watch: why accurate calorie tracking is only part of the equation"
             />
           </div>
-
-          <DiagnosticTool />
         </div>
       </section>
 
