@@ -54,6 +54,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((file) => file.endsWith('.json'))
       .forEach((file) => {
         const slug = file.replace('.json', '')
+        try {
+          const j = JSON.parse(fs.readFileSync(path.join(baseDir, file), 'utf-8'))
+          if (j.noindex) return
+        } catch {}
         sitemapEntries.push({
           url: `${baseUrl}/${slug}`,
           changeFrequency: 'weekly',
