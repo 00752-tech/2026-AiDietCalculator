@@ -187,7 +187,7 @@ export function DiagnosticTool() {
               <ReadoutRow label="Minimum protein" value={`${result.proteinG} g/day`} />
             </div>
 
-            <AffiliateBridge />
+            <AffiliateBridge personal={{ target: result.target, proteinG: result.proteinG, goal }} />
 
             <button
               onClick={() => setResult(null)}

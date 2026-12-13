@@ -1,10 +1,7 @@
 "use client"
 
 import { track } from "@vercel/analytics"
-import { Button } from "@/components/ui/button"
 import { VideoLightbox } from "@/components/landing/video-lightbox"
-
-const AFFILIATE_URL = "/go/gluco6"
 
 export type BridgeCalculator = "bmi" | "bmr" | "calorie" | "ideal-weight" | "macro" | "protein"
 
@@ -40,24 +37,46 @@ const DEFAULT_COPY = {
   body: "Your numbers give you a useful baseline, but metabolic health involves more than calories alone. If you'd like to explore further, here's a closer look at Gluco6.",
 }
 
-interface AffiliateBridgeProps {
-  calculator?: BridgeCalculator
+export interface PersonalStats {
+  target?: number
+  proteinG?: number
+  goal?: "lose" | "maintain" | "gain"
 }
 
-export function AffiliateBridge({ calculator }: AffiliateBridgeProps) {
-  const copy = calculator ? COPY[calculator] : DEFAULT_COPY
+function personalCopy(p?: PersonalStats) {
+  if (!p) return null
+  const parts: string[] = []
+  if (p.target) parts.push(`${p.target.toLocaleString("en-US")} kcal`)
+  if (p.proteinG) parts.push(`${p.proteinG} g protein`)
+  if (parts.length === 0) return null
+  const headline = `Your plan: ${parts.join(" and ")} per day`
+  const body =
+    p.goal === "lose"
+      ? "Sticking to a calorie deficit is where many people struggle, with hunger and energy dips between meals. Some people add blood-sugar support supplements to their routine. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
+      : "Your numbers are a practical baseline. Some people add blood-sugar support supplements to their routine. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
+  return { headline, body }
+}
+
+interface AffiliateBridgeProps {
+  calculator?: BridgeCalculator
+  personal?: PersonalStats
+}
+
+export function AffiliateBridge({ calculator, personal }: AffiliateBridgeProps) {
+  const copy = personalCopy(personal) ?? (calculator ? COPY[calculator] : DEFAULT_COPY)
   const source = calculator ?? "home"
+  const href = `/go/gluco6?src=${source.replace(/-/g, "_")}_result`
 
   const trackOutboundClick = () => {
     if (typeof window !== "undefined" && (window as any).clarity) {
       (window as any).clarity("set", "vsl_preframe_clicked", "true")
     }
-    track("bridge_cta_click", { source })
+    track("bridge_cta_click", { source, personalized: Boolean(personal) })
   }
 
   return (
-    <div className="rounded-xl border-2 border-[#D64545]/20 bg-[#D64545]/[0.04] p-6 text-center">
-      <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#D64545]">
+    <div className="rounded-xl border-2 border-[#0E7C7B]/20 bg-[#0E7C7B]/[0.04] p-6 text-center">
+      <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0E7C7B]">
         ✦ Recommended Next Step For Your Results
       </p>
       <h3 className="mb-3 font-serif text-2xl text-[#0F1B2A]">{copy.headline}</h3>
@@ -91,23 +110,17 @@ export function AffiliateBridge({ calculator }: AffiliateBridgeProps) {
         </div>
       )}
 
-      <Button
-        asChild
-        size="lg"
-        className="h-auto w-full rounded-full bg-[#D64545] py-4 font-semibold text-white shadow-md transition-all hover:bg-[#D64545]/90"
+      <a
+        href={href}
+        rel="sponsored nofollow noopener"
+        target="_blank"
+        onClick={trackOutboundClick}
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#047857] px-6 py-4 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#065F46] md:text-base"
       >
-        <a
-          href={AFFILIATE_URL}
-          rel="sponsored nofollow noopener"
-          target="_blank"
-          onClick={trackOutboundClick}
-          className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm md:text-base"
-        >
-          Learn more about Gluco6 →
-        </a>
-      </Button>
+        See the Gluco6 label &amp; ingredients →
+      </a>
       <p className="mt-3 text-xs leading-snug text-[#0F1B2A]/50">
-        Affiliate disclosure: we may earn a commission if you purchase through this link, at no extra cost to you.
+        Affiliate disclosure: we may earn a commission if you purchase through this link, at no extra cost to you. Talk to your doctor before starting any supplement.
       </p>
       <p className="mt-1 text-[11px] leading-snug text-[#0F1B2A]/40">
         These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.
