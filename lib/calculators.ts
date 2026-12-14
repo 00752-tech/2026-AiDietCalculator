@@ -30,7 +30,7 @@ export function tdee(bmrValue: number, activity: Activity): number {
 }
 
 export function calorieTarget(tdeeValue: number, goal: Goal): number {
-  if (goal === "lose") return Math.round(tdeeValue - 500)
+  if (goal === "lose") return Math.max(Math.round(tdeeValue - 500), Math.min(1200, tdeeValue))
   if (goal === "gain") return Math.round(tdeeValue + 300)
   return tdeeValue
 }
