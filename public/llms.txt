@@ -1,18 +1,18 @@
 # AI Diet Calculator
 
-> AI Diet Calculator (aidietcalculator.com) is a deterministic metabolic health platform providing evidence-based calculators for energy expenditure, macros, BMI, and nutritional compound mechanisms.
+> AI Diet Calculator (aidietcalculator.com) offers free calculators that estimate daily calorie needs, macros, protein, BMI, BMR and reference body weight. Estimates are for general information and are not medical advice.
 
-## Core Calculators & Tools
-- [BMI Calculator](https://aidietcalculator.com/tools/bmi-calculator): Body Mass Index calculation using standard WHO/CDC metrics.
-- [Protein Calculator](https://aidietcalculator.com/tools/protein-calculator): Daily protein intake targets based on weight, activity, and goals.
-- [BMR Calculator](https://aidietcalculator.com/tools/bmr-calculator): Basal Metabolic Rate computed via the clinical Mifflin-St Jeor formula.
-- [Calorie Calculator](https://aidietcalculator.com/tools/calorie-calculator): Total Daily Energy Expenditure (TDEE) incorporating activity multipliers.
-- [Macro Calculator](https://aidietcalculator.com/tools/macro-calculator): Personalized daily carbohydrate, fat, and protein gram allocations.
-- [Ideal Weight Calculator](https://aidietcalculator.com/tools/ideal-weight-calculator): Healthy weight range projections based on body frame formulas.
+## Calculators
+- [Calorie Calculator](https://aidietcalculator.com/tools/calorie-calculator): Estimates total daily energy expenditure (TDEE) from age, sex, height, weight and activity level, with a calorie target for your goal.
+- [BMR Calculator](https://aidietcalculator.com/tools/bmr-calculator): Estimates basal metabolic rate using the Mifflin-St Jeor equation.
+- [Protein Calculator](https://aidietcalculator.com/tools/protein-calculator): Estimates a daily protein target from body weight and goal.
+- [Macro Calculator](https://aidietcalculator.com/tools/macro-calculator): Splits a calorie target into protein, fat and carbohydrate grams.
+- [BMI Calculator](https://aidietcalculator.com/tools/bmi-calculator): Calculates body mass index from height and weight.
+- [Ideal Weight Calculator](https://aidietcalculator.com/tools/ideal-weight-calculator): Estimates a reference body weight from height and sex using the Devine formula.
 
-## Metabolic Intelligence & Research
-- [Metabolic Compounds & Mechanisms](https://aidietcalculator.com/#metabolic-compounds): Evidence-based research on AMPK activators, thermogenic catalysts, and insulin signaling pathways (Berberine HCL, Myo-Inositol, EGCG, Sphaeranthus & Mangosteen).
+## Disclosure
+Some pages contain affiliate links to a supplement product. We may earn a commission at no extra cost to you.
 
-## Machine Access & Indexes
-- [Full Documentation](https://aidietcalculator.com/llms-full.txt): Complete technical overview and architecture details.
-- [Sitemap Index](https://aidietcalculator.com/sitemap.xml): Machine-readable URL sitemap.
+## Machine Access
+- [Full Documentation](https://aidietcalculator.com/llms-full.txt)
+- [Sitemap](https://aidietcalculator.com/sitemap.xml)
