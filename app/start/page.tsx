@@ -3,8 +3,8 @@ import { MicroQuiz } from "@/components/landing/micro-quiz"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/start' },
-  title: "Metabolic Assessment | AI Diet Calculator",
-  description: "Take the 30-second metabolic assessment to discover your body's optimal caloric threshold and targeted fat-loss protocol.",
+  title: "Quick Start: 3 Questions | AI Diet Calculator",
+  description: "Answer three quick questions, then get your estimated calorie, protein and BMR numbers with our free calculator.",
 }
 
 export default function StartQuizPage() {
@@ -13,10 +13,10 @@ export default function StartQuizPage() {
       <div className="mx-auto w-full max-w-xl">
         <div className="mb-10 text-center">
           <h1 className="mb-4 font-serif text-3xl font-light leading-tight text-foreground md:text-4xl">
-            Free Metabolic Assessment
+            Quick Start
           </h1>
           <p className="text-base text-secondary">
-            Answer 3 quick questions to unlock your mathematical caloric threshold and customized metabolic protocol.
+            Answer 3 quick questions, then head to the calculator for your estimated calorie and protein numbers.
           </p>
         </div>
         <MicroQuiz />

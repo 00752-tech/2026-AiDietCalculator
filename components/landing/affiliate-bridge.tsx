@@ -43,10 +43,18 @@ export interface PersonalStats {
   goal?: "lose" | "maintain" | "gain"
   bmi?: number
   bmr?: number
+  weight?: number
+  weightUnit?: string
 }
 
 function personalCopy(p?: PersonalStats) {
   if (!p) return null
+  if (p.weight && p.weightUnit) {
+    return {
+      headline: `Your reference weight: ${p.weight} ${p.weightUnit}`,
+      body: "That's a formula-based reference from your height and sex, not a verdict on your health. If you're curious about supplements some people add alongside diet and exercise, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
+    }
+  }
   if (p.bmi) {
     return {
       headline: `Your BMI: ${p.bmi}`,

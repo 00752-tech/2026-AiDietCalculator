@@ -21,7 +21,7 @@ export function MicroQuiz() {
     } else {
       trackConversionEvent("quiz_completed")
       // 2. Pass the explicitly saved goal, not the 'value' of the final click
-      router.push(`/?goal=${encodeURIComponent(updatedAnswers.goal)}`)
+      router.push("/#diagnostic")
     }
   }
 
