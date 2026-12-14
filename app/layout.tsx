@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://aidietcalculator.com'),
-  title: 'AI Diet Planner & Metabolic Diagnostic Tool',
+  title: 'AI Diet Calculator: Free Calorie, Macro and Protein Calculators',
   description:
-    'Get personalized AI-driven diet plans and metabolic insights. Stop guessing your nutritional needs and start achieving your health goals today.',
+    'Free calculators for daily calories, macros, protein, BMI, BMR and reference body weight. Enter your numbers for an instant estimate. General information, not medical advice.',
   generator: 'v0.app',
   manifest: '/manifest.json',
   openGraph: {
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://aidietcalculator.com',
     siteName: 'AI Diet Calculator',
-    title: 'AI Diet Planner & Metabolic Diagnostic Tool',
-    description: 'Get personalized AI-driven diet plans and metabolic insights. Stop guessing your nutritional needs and start achieving your health goals today.',
+    title: 'AI Diet Calculator: Free Calorie, Macro and Protein Calculators',
+    description: 'Free calculators for daily calories, macros, protein, BMI, BMR and reference body weight. Enter your numbers for an instant estimate. General information, not medical advice.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Diet Planner & Metabolic Diagnostic Tool',
-    description: 'Get personalized AI-driven diet plans and metabolic insights. Stop guessing your nutritional needs and start achieving your health goals today.',
+    title: 'AI Diet Calculator: Free Calorie, Macro and Protein Calculators',
+    description: 'Free calculators for daily calories, macros, protein, BMI, BMR and reference body weight. Enter your numbers for an instant estimate. General information, not medical advice.',
   },
   icons: {
     icon: [
