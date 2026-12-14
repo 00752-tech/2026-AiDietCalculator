@@ -41,10 +41,24 @@ export interface PersonalStats {
   target?: number
   proteinG?: number
   goal?: "lose" | "maintain" | "gain"
+  bmi?: number
+  bmr?: number
 }
 
 function personalCopy(p?: PersonalStats) {
   if (!p) return null
+  if (p.bmi) {
+    return {
+      headline: `Your BMI: ${p.bmi}`,
+      body: "BMI is a rough screening number and doesn't reflect muscle or body composition. If you're curious about supplements some people add alongside diet and exercise, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
+    }
+  }
+  if (p.bmr && !p.target && !p.proteinG) {
+    return {
+      headline: `Your resting rate: ${p.bmr.toLocaleString("en-US")} kcal per day`,
+      body: "That's an estimate of the energy your body uses at rest. If you're curious about supplements some people add to their routine, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
+    }
+  }
   const parts: string[] = []
   if (p.target) parts.push(`${p.target.toLocaleString("en-US")} kcal`)
   if (p.proteinG) parts.push(`${p.proteinG} g protein`)
