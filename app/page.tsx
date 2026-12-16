@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next"
 import Link from "next/link"
+import { webPageSchema } from "@/lib/schema"
 import { DiagnosticTool } from "@/components/landing/diagnostic-tool"
 import { ResourceLibrary } from "@/components/landing/resource-library"
 import { VideoLightbox } from "@/components/landing/video-lightbox"
@@ -18,14 +19,12 @@ const baseUrl =
 const AFFILIATE_OFFER_URL = `${baseUrl}/go/gluco6?src=home_offer`
 
 const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "AI Diet Calculator",
-    url: baseUrl,
+  webPageSchema({
+    path: "/",
+    name: "AI Diet Calculator: Free Calorie, Macro and Protein Calculators",
     description:
-      "Metabolic Diagnostic Hub and personalized nutrition calculators.",
-  },
+      "Free calculators for your daily calories, BMR, BMI, protein and macros. Results are estimates, for general information only.",
+  }),
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",

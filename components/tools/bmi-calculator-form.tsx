@@ -10,7 +10,7 @@ import { bmi, bmiCategory, inchesToCm, lbsToKg } from "@/lib/calculators"
 type UnitSystem = "metric" | "imperial"
 
 export function BmiCalculatorForm() {
-  const [units, setUnits] = useState<UnitSystem>("metric")
+  const [units, setUnits] = useState<UnitSystem>("imperial")
   const [height, setHeight] = useState("")
   const [weight, setWeight] = useState("")
   const [result, setResult] = useState<{ value: number; label: string; color: string } | null>(null)

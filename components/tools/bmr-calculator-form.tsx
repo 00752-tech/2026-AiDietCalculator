@@ -17,7 +17,7 @@ import { type Sex, bmr as calcBmr, inchesToCm, lbsToKg } from "@/lib/calculators
 type UnitSystem = "metric" | "imperial"
 
 export function BmrCalculatorForm() {
-  const [units, setUnits] = useState<UnitSystem>("metric")
+  const [units, setUnits] = useState<UnitSystem>("imperial")
   const [sex, setSex] = useState<Sex>("female")
   const [age, setAge] = useState("")
   const [height, setHeight] = useState("")
