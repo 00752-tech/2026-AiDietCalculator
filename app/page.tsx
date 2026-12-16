@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: "AI Diet Calculator — Metabolic Diagnostic Hub",
   description:
-    "Calculate your daily calorie needs, BMI, protein intake, and macros instantly. Explore evidence-based metabolic health, blood sugar, and nutrition insights.",
+    "Free calculators for your daily calories, BMR, BMI, protein and macros. Results are estimates, for general information only.",
 }
 
 const baseUrl =
@@ -31,7 +31,7 @@ const jsonLd = [
     "@type": "VideoObject",
     name: "Why Accurate Calorie Tracking Is Only Part of the Equation",
     description:
-      "Learn why knowing your calorie and macro targets is only part of reaching your goals, and explore the role of blood sugar and metabolic support.",
+      "A short video on why calorie and macro targets are only part of the picture.",
     thumbnailUrl: [`${baseUrl}/video-thumbnail.jpeg`],
     uploadDate: "2026-08-29T00:00:00Z",
     embedUrl: "https://player.vimeo.com/video/1241017019",
@@ -39,9 +39,9 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: "Meet Gluco6: Ingredients and Metabolic Support",
+    name: "Meet Gluco6: Ingredients and Product Details",
     description:
-      "Discover Gluco6, explore its featured ingredients, and learn about its formulation for healthy blood sugar and glucose metabolism support.",
+      "A short product showcase of Gluco6, with its featured ingredients and product details.",
     thumbnailUrl: [`${baseUrl}/video-thumbnail-2.jpg`],
     uploadDate: "2026-10-30T00:00:00Z",
     embedUrl: "https://player.vimeo.com/video/1241398244",

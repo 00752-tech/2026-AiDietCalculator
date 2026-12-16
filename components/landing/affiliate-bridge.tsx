@@ -74,8 +74,8 @@ function personalCopy(p?: PersonalStats) {
   const headline = `Your plan: ${parts.join(" and ")} per day`
   const body =
     p.goal === "lose"
-      ? "Sticking to a calorie deficit is where many people struggle, with hunger and energy dips between meals. Some people add blood-sugar support supplements to their routine. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
-      : "Your numbers are a practical baseline. Some people add blood-sugar support supplements to their routine. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
+      ? "Sticking to a calorie deficit is where many people struggle, with hunger and energy dips between meals. Some people also look at supplement labels. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
+      : "Your numbers are a practical baseline. Some people also look at supplement labels. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
   return { headline, body }
 }
 
