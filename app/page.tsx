@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next"
+import Link from "next/link"
 import { DiagnosticTool } from "@/components/landing/diagnostic-tool"
 import { ResourceLibrary } from "@/components/landing/resource-library"
 import { VideoLightbox } from "@/components/landing/video-lightbox"
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: "AI Diet Calculator — Metabolic Diagnostic Hub",
   description:
-    "Calculate your daily calorie needs, BMI, protein intake, and macros instantly. Explore evidence-based metabolic health, blood sugar, and nutrition insights.",
+    "Free calculators for your daily calories, BMR, BMI, protein and macros. Results are estimates, for general information only.",
 }
 
 const baseUrl =
@@ -30,7 +31,7 @@ const jsonLd = [
     "@type": "VideoObject",
     name: "Why Accurate Calorie Tracking Is Only Part of the Equation",
     description:
-      "Learn why knowing your calorie and macro targets is only part of reaching your goals, and explore the role of blood sugar and metabolic support.",
+      "A short video on why calorie and macro targets are only part of the picture.",
     thumbnailUrl: [`${baseUrl}/video-thumbnail.jpeg`],
     uploadDate: "2026-08-29T00:00:00Z",
     embedUrl: "https://player.vimeo.com/video/1241017019",
@@ -38,9 +39,9 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: "Meet Gluco6: Ingredients and Metabolic Support",
+    name: "Meet Gluco6: Ingredients and Product Details",
     description:
-      "Discover Gluco6, explore its featured ingredients, and learn about its formulation for healthy blood sugar and glucose metabolism support.",
+      "A short product showcase of Gluco6, with its featured ingredients and product details.",
     thumbnailUrl: [`${baseUrl}/video-thumbnail-2.jpg`],
     uploadDate: "2026-10-30T00:00:00Z",
     embedUrl: "https://player.vimeo.com/video/1241398244",
@@ -118,6 +119,10 @@ export default function HomePage() {
               equation, a widely used method for estimating resting energy
               expenditure.
             </p>
+            <p className="mt-4 text-base text-[#0F1B2A]/70">
+              Six free calculators estimate your calories, BMR, macros, protein, BMI and ideal weight from your own
+              numbers. Results are estimates for general information only.
+            </p>
           </div>
 
           <DiagnosticTool />
@@ -131,6 +136,40 @@ export default function HomePage() {
               thumbnailAlt="Watch: why accurate calorie tracking is only part of the equation"
             />
           </div>
+        </div>
+      </section>
+
+      {/* Free calculators */}
+      <section id="calculators" className="bg-background px-4 py-12 md:py-16">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="font-serif text-3xl font-normal text-[#0E7C7B]">Free calculators</h2>
+          <p className="mt-3 text-sm text-slate-600 md:text-base">
+            Each one is free, shows its method, and works from your own numbers.
+          </p>
+          <ul className="mt-6 space-y-4">
+            {[
+              ["BMR Calculator", "/tools/bmr-calculator", "The calories your body is estimated to use at rest."],
+              ["Calorie Calculator", "/tools/calorie-calculator", "Your estimated daily maintenance calories and a target for your goal."],
+              ["Macro Calculator", "/tools/macro-calculator", "Grams of protein, fat and carbohydrate for your calorie target."],
+              ["Protein Calculator", "/tools/protein-calculator", "A daily protein estimate from your weight and goal."],
+              ["BMI Calculator", "/tools/bmi-calculator", "Your height-to-weight ratio, for context."],
+              ["Ideal Weight Calculator", "/tools/ideal-weight-calculator", "A formula-based weight reference for your height."],
+            ].map(([name, href, line]) => (
+              <li key={href}>
+                <Link href={href} className="font-medium text-[#0E7C7B] underline underline-offset-4">
+                  {name}
+                </Link>
+                <span className="text-slate-600"> — {line}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-slate-600 md:text-base">
+            Not sure where to begin?{" "}
+            <Link href="/start" className="font-medium text-[#0E7C7B] underline underline-offset-4">
+              Start here
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
