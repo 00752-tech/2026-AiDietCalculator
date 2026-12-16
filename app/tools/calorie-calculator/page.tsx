@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { ToolShell } from "@/components/tools/tool-shell"
+import { ToolAnswer } from "@/components/tools/tool-answer"
+import { ToolContent } from "@/components/tools/tool-content"
 import { CalorieCalculatorForm } from "@/components/tools/calorie-calculator-form"
 import { generateBreadcrumbSchema } from "@/lib/breadcrumb-schema"
 
@@ -25,7 +27,9 @@ export default function CalorieCalculatorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <ToolAnswer slug="calorie" />
       <CalorieCalculatorForm />
+      <ToolContent slug="calorie" />
     </ToolShell>
   )
 }

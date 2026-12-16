@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { MicroQuiz } from "@/components/landing/micro-quiz"
+import { StartMap } from "@/components/tools/start-map"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/start' },
@@ -20,6 +21,7 @@ export default function StartQuizPage() {
           </p>
         </div>
         <MicroQuiz />
+        <StartMap />
       </div>
     </main>
   )

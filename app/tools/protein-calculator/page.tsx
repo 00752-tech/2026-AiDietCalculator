@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { ToolShell } from "@/components/tools/tool-shell"
+import { ToolAnswer } from "@/components/tools/tool-answer"
+import { ToolContent } from "@/components/tools/tool-content"
 import { ProteinCalculatorForm } from "@/components/tools/protein-calculator-form"
 import { generateBreadcrumbSchema } from "@/lib/breadcrumb-schema"
 
@@ -25,7 +27,9 @@ export default function ProteinCalculatorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <ToolAnswer slug="protein" />
       <ProteinCalculatorForm />
+      <ToolContent slug="protein" />
     </ToolShell>
   )
 }

@@ -13,7 +13,7 @@ export default function AboutPage() {
     <LegalPage title="About AI Diet Calculator">
       <p>
         AI Diet Calculator is a free set of nutrition and metabolism tools: BMI, BMR, calorie, macro, protein and ideal
-        weight calculators, a metabolic diagnostic, and a library of educational articles. The site is operated by
+        weight calculators, a combined calorie and protein diagnostic on the homepage, and a quick-start quiz. The site is operated by
         AiDietCalculator.com.
       </p>
 
@@ -22,6 +22,38 @@ export default function AboutPage() {
         Each calculator turns the numbers you enter into an estimate using widely used published formulas. Results are
         estimates. They cannot account for your medical history, body composition, medications or individual
         metabolism, and real needs vary from person to person.
+      </p>
+
+      <h2>Equations we use</h2>
+      <ul>
+        <li>BMR and calories: Mifflin-St Jeor, multiplied by an activity factor from 1.2 to 1.725.</li>
+        <li>Macros: protein from weight and goal (1.6, 1.8 or 2.2 g per kg), fat at 28% of calories, carbohydrate as the remainder.</li>
+        <li>Protein: the same per-kilogram factors, chosen by goal.</li>
+        <li>BMI: weight in kilograms divided by height in metres squared.</li>
+        <li>Ideal weight: the Devine formula.</li>
+      </ul>
+      <p>
+        Each calculator page shows its method, what it needs and what it leaves out. All six use one shared set of
+        formulas, so the same inputs give the same numbers on every page.
+      </p>
+
+      <h2>Who this site is for</h2>
+      <p>
+        People who want real numbers for their own body to plan general nutrition, and who understand those numbers as
+        estimates.
+      </p>
+
+      <h2>Who this site is not for</h2>
+      <p>
+        People looking for a medical diagnosis, a prescription or guaranteed weight loss. The tools are also not
+        intended for children, or for anyone who is pregnant, nursing or managing a medical condition without
+        professional guidance. If that is you, talk to a healthcare professional.
+      </p>
+
+      <h2>How we handle the method</h2>
+      <p>
+        We do not hide the method, and we show the trade-offs. A single equation cannot see muscle mass, medications or
+        medical history, so a real need can sit above or below the estimate.
       </p>
 
       <h2>How this site is funded</h2>
