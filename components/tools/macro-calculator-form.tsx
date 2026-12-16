@@ -29,7 +29,7 @@ import {
 type UnitSystem = "metric" | "imperial"
 
 export function MacroCalculatorForm() {
-  const [units, setUnits] = useState<UnitSystem>("metric")
+  const [units, setUnits] = useState<UnitSystem>("imperial")
   const [sex, setSex] = useState<Sex>("female")
   const [age, setAge] = useState("")
   const [height, setHeight] = useState("")

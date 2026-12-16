@@ -5,6 +5,7 @@ import Script from 'next/script'
 import './globals.css'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { organizationSchema, websiteSchema } from '@/lib/schema'
 
 const instrumentSerif = Instrument_Serif({
   weight: ['400'],
@@ -84,46 +85,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const webApplicationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    'name': 'Nutri-Calc Metabolic Diagnostic',
-    'url': 'https://aidietcalculator.com/',
-    'description': 'Professional metabolic diagnostic tool for calculating BMR, BMI, and nutritional requirements.',
-    'applicationCategory': 'HealthApplication',
-    'operatingSystem': 'All',
-    'browserRequirements': 'Requires JavaScript',
-    'offers': {
-      '@type': 'Offer',
-      'price': '0',
-      'priceCurrency': 'USD',
-    },
-    'publisher': {
-      '@type': 'Organization',
-      'name': 'AiDietCalculator',
-      'url': 'https://aidietcalculator.com',
-    },
-  }
-
-  const medicalWebPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
-    'name': 'AI Diet & Metabolic Health Diagnostic',
-    'url': 'https://aidietcalculator.com/',
-    'description': 'Evidence-based metabolic diagnostic tools for calculating BMR, BMI, and nutritional requirements for personalized health management.',
-    'mainEntity': {
-      '@type': 'MedicalCondition',
-      'name': 'Metabolic Health',
-      'alternateName': 'Metabolism and Nutrition',
-    },
-    'publisher': {
-      '@type': 'Organization',
-      'name': 'AiDietCalculator',
-      'url': 'https://aidietcalculator.com',
-    },
-    'inLanguage': 'en-US',
-  }
-
   return (
     <html
       lang="en"
@@ -132,11 +93,11 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalWebPageSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body className="font-sans antialiased">

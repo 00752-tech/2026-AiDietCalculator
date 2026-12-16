@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
+import { generateBreadcrumbSchema } from "@/lib/breadcrumb-schema"
+import { webPageSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about-us" },
@@ -8,9 +10,24 @@ export const metadata: Metadata = {
     "What AI Diet Calculator is, how the calculators work, how the site earns money through affiliate links, and important health disclaimers.",
 }
 
+const pageSchema = [
+  webPageSchema({
+    path: "/about-us",
+    name: "About AI Diet Calculator",
+    description:
+      "What AI Diet Calculator is, how the calculators work, how the site earns money through affiliate links, and important health disclaimers.",
+    type: "AboutPage",
+  }),
+  generateBreadcrumbSchema([
+    { name: "Home", url: "https://aidietcalculator.com" },
+    { name: "About", url: "https://aidietcalculator.com/about-us" },
+  ]),
+]
+
 export default function AboutPage() {
   return (
     <LegalPage title="About AI Diet Calculator">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
       <p>
         AI Diet Calculator is a free set of nutrition and metabolism tools: BMI, BMR, calorie, macro, protein and ideal
         weight calculators, a combined calorie and protein diagnostic on the homepage, and a quick-start quiz. The site is operated by

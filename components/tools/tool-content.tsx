@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { TOOL_CONTENT, type ToolSlug } from "@/lib/tool-content"
+import { webApplicationSchema } from "@/lib/schema"
 
 export function ToolContent({ slug }: { slug: ToolSlug }) {
   const c = TOOL_CONTENT[slug]
@@ -18,6 +19,10 @@ export function ToolContent({ slug }: { slug: ToolSlug }) {
   return (
     <div className="mt-12 space-y-10 text-base leading-relaxed text-[#0F1B2A]/75">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationSchema(slug)) }}
+      />
 
       <section className="space-y-3">
         <h2 className="font-serif text-2xl text-[#0F1B2A]">How it is calculated</h2>
@@ -62,7 +67,7 @@ export function ToolContent({ slug }: { slug: ToolSlug }) {
         <h2 className="font-serif text-2xl text-[#0F1B2A]">Common questions</h2>
         {c.followups.map((f) => (
           <div key={f.q} className="space-y-2">
-            <h3 className="font-medium text-[#0F1B2A]">{f.q}</h3>
+            <h3 className="font-sans text-lg font-semibold leading-snug text-[#0E7C7B]">{f.q}</h3>
             <p>{f.a}</p>
           </div>
         ))}

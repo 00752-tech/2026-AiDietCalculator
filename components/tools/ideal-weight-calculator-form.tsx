@@ -17,7 +17,7 @@ import { type Sex, idealWeightKg, inchesToCm, kgToLbs } from "@/lib/calculators"
 type UnitSystem = "metric" | "imperial"
 
 export function IdealWeightCalculatorForm() {
-  const [units, setUnits] = useState<UnitSystem>("metric")
+  const [units, setUnits] = useState<UnitSystem>("imperial")
   const [sex, setSex] = useState<Sex>("female")
   const [height, setHeight] = useState("")
   const [result, setResult] = useState<number | null>(null)

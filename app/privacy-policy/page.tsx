@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { LegalPage } from "@/components/legal-page"
+import { generateBreadcrumbSchema } from "@/lib/breadcrumb-schema"
+import { webPageSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy-policy" },
@@ -8,9 +10,24 @@ export const metadata: Metadata = {
     "How AI Diet Calculator handles your information: what the calculators do with your inputs, the analytics we use, and the third-party services involved.",
 }
 
+const pageSchema = [
+  webPageSchema({
+    path: "/privacy-policy",
+    name: "Privacy Policy",
+    description:
+      "How AI Diet Calculator handles your information: what the calculators do with your inputs, the analytics we use, and the third-party services involved.",
+    type: "WebPage",
+  }),
+  generateBreadcrumbSchema([
+    { name: "Home", url: "https://aidietcalculator.com" },
+    { name: "Privacy Policy", url: "https://aidietcalculator.com/privacy-policy" },
+  ]),
+]
+
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage title="Privacy Policy" updated="November 1, 2026">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
       <p>
         This policy explains what information aidietcalculator.com (AI Diet Calculator, or we) collects when you visit
         the site and how it is used. The site is operated by AiDietCalculator.com. You can reach us at{" "}
