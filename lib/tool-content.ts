@@ -109,7 +109,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
   calorie: {
     answer: `For a 30-year-old man, ${A_TXT}, with a sedentary routine, estimated maintenance is about ${n(tA.sedentary)} calories a day. A 50-year-old woman at the same ${B.lb} lb who is ${ftin(B.inch)} and sedentary comes out near ${n(tB.sedentary)}, so weight alone does not set the number.`,
     method: {
-      equation: `Mifflin-St Jeor estimates your resting calories (BMR): 10 × weight in kg + 6.25 × height in cm − 5 × age, then +5 for men or −161 for women. That number is multiplied by an activity factor: 1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 very active. A lose goal subtracts 500 calories but will not set a target below 1,200 calories, or below maintenance when maintenance is already under 1,200. A gain goal adds 300 calories. The calculator converts pounds and inches to kilograms and centimeters for you.`,
+      equation: `Mifflin-St Jeor estimates your resting calories (BMR): 4.536 × weight in pounds + 15.875 × height in inches − 5 × age, then +5 for men or −161 for women. That number is multiplied by an activity factor: 1.2 sedentary, 1.375 light, 1.55 moderate, 1.725 very active. A lose goal subtracts 500 calories but will not set a target below 1,200 calories, or below maintenance when maintenance is already under 1,200. A gain goal adds 300 calories. The same equation in metric is 10 × kg + 6.25 × cm − 5 × age, and the calculator accepts either unit.`,
       inputs: "Sex, age, height, weight, activity level and goal.",
       excludes:
         "It does not include body composition (muscle versus fat), medical conditions, medications, pregnancy, or day-to-day changes in how much you move.",
@@ -156,7 +156,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
     answer: `For a 30-year-old man, ${A_TXT}, estimated BMR is about ${n(bmrA)} calories a day, the energy the body is estimated to use at rest. A 50-year-old woman at the same ${B.lb} lb who is ${ftin(B.inch)} comes out near ${n(bmrB)}.`,
     method: {
       equation:
-        "Mifflin-St Jeor: 10 × weight in kg + 6.25 × height in cm − 5 × age, then +5 for men or −161 for women. The result is rounded to the nearest calorie. The calculator converts pounds and inches to kilograms and centimeters for you.",
+        "Mifflin-St Jeor: 4.536 × weight in pounds + 15.875 × height in inches − 5 × age, then +5 for men or −161 for women. The result is rounded to the nearest calorie. The same equation in metric is 10 × kg + 6.25 × cm − 5 × age, and the calculator accepts either unit.",
       inputs: "Sex, age, height and weight.",
       excludes:
         "It does not include activity (the Calorie Calculator adds that), muscle versus fat, medical conditions or medications.",
@@ -198,7 +198,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
     answer: `For a 30-year-old man, ${A_TXT}, sedentary, with a maintain goal, the estimated target is ${n(mMaintain.cals)} calories: ${mMaintain.proteinG} g protein, ${mMaintain.fatG} g fat and ${mMaintain.carbG} g carbohydrate. A different goal changes both the calories and the protein, as the table shows.`,
     method: {
       equation:
-        "Calories are estimated the same way as in the Calorie Calculator (Mifflin-St Jeor times an activity factor, adjusted for your goal). Protein is weight in kg × 1.6 for maintain, 1.8 for gain or 2.2 for lose. Fat is 28% of calories at 9 calories per gram. Carbohydrate is what remains, at 4 calories per gram.",
+        "Calories are estimated the same way as in the Calorie Calculator (Mifflin-St Jeor times an activity factor, adjusted for your goal). Protein is about 0.73 g per pound of body weight for maintain, 0.82 for gain or 1.0 for lose (exactly 1.6, 1.8 or 2.2 g per kg). Fat is 28% of calories at 9 calories per gram. Carbohydrate is what remains, at 4 calories per gram.",
       inputs: "Sex, age, height, weight, activity level and goal.",
       excludes:
         "It does not account for food preferences, medical conditions, medications, or how calories are spread across meals.",
@@ -221,7 +221,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
       },
       {
         q: "How does the split differ for general maintenance and a general muscle goal?",
-        a: `With the gain goal the calculator adds 300 calories and uses 1.8 g protein per kg. For the same man that is ${n(mGain.cals)} calories, ${mGain.proteinG} g protein, ${mGain.fatG} g fat and ${mGain.carbG} g carbohydrate, compared with ${n(mMaintain.cals)} calories, ${mMaintain.proteinG} g protein, ${mMaintain.fatG} g fat and ${mMaintain.carbG} g carbohydrate at maintenance.`,
+        a: `With the gain goal the calculator adds 300 calories and uses 0.82 g protein per pound (1.8 g per kg). For the same man that is ${n(mGain.cals)} calories, ${mGain.proteinG} g protein, ${mGain.fatG} g fat and ${mGain.carbG} g carbohydrate, compared with ${n(mMaintain.cals)} calories, ${mMaintain.proteinG} g protein, ${mMaintain.fatG} g fat and ${mMaintain.carbG} g carbohydrate at maintenance.`,
       },
       {
         q: "How is the carbohydrate number calculated?",
@@ -240,7 +240,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
     answer: `For a ${A.lb} lb adult (about 80 kg), the estimated daily protein target is ${pt(A.lb, "maintain")} g for maintain, ${pt(A.lb, "gain")} g for build muscle and ${pt(A.lb, "lose")} g for lose fat. The calculator uses weight and goal only.`,
     method: {
       equation:
-        "Protein target in grams per day = body weight in kg × 1.6 for maintain, × 1.8 for build muscle or × 2.2 for lose fat, rounded to the nearest gram. The calculator converts pounds to kilograms for you.",
+        "Protein target in grams per day = body weight in pounds × about 0.73 for maintain, × 0.82 for build muscle or × 1.0 for lose fat, rounded to the nearest gram. Exactly, that is 1.6, 1.8 or 2.2 grams per kilogram, and the calculator accepts either unit.",
       inputs: "Weight and goal.",
       excludes:
         "It does not use age, sex or activity level, and it does not account for medical conditions, medications or food preferences.",
@@ -266,7 +266,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
       },
       {
         q: "How much does each extra 10 pounds change the target?",
-        a: `The factors are 1.6, 1.8 and 2.2 grams per kilogram of body weight, so ten extra pounds adds about ${pt(10, "maintain")}, ${pt(10, "gain")} or ${pt(10, "lose")} grams depending on the goal.`,
+        a: `The factors are about 0.73, 0.82 and 1.0 grams per pound of body weight (1.6, 1.8 and 2.2 per kilogram), so ten extra pounds adds about ${pt(10, "maintain")}, ${pt(10, "gain")} or ${pt(10, "lose")} grams depending on the goal.`,
       },
     ],
     limits: LIMITS,
@@ -281,7 +281,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
     answer: `For a person ${ftin(A.inch)} tall and ${A.lb} lb (about 180 cm, 80 kg), BMI is ${bmiBase}, which the calculator labels "${bmiCategory(bmiBase).label}" (18.5 to under 25). BMI uses only height and weight, so it cannot tell muscle from fat.`,
     method: {
       equation:
-        'BMI = weight in kg ÷ (height in metres)², rounded to one decimal. The calculator converts pounds and inches for you. It labels under 18.5 as "Underweight", 18.5 to under 25 as "Healthy range", 25 to under 30 as "Above healthy range", and 30 or more as "Well above healthy range".',
+        'BMI = 703 × weight in pounds ÷ (height in inches)², rounded to one decimal. The metric version is weight in kg ÷ (height in metres)², and the calculator accepts either unit. It labels under 18.5 as "Underweight", 18.5 to under 25 as "Healthy range", 25 to under 30 as "Above healthy range", and 30 or more as "Well above healthy range".',
       inputs: "Height and weight.",
       excludes:
         "It does not include age, sex, muscle mass, body fat, where fat is stored, or medical conditions.",
@@ -317,7 +317,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
     answer: `For a man ${ftin(A.inch)} tall, the Devine formula gives about ${devineLb("male", A.inch)} lb; for a woman ${ftin(B.inch)} tall, about ${devineLb("female", B.inch)} lb. At those heights the weight span at BMI 18.5 to 24.9 is ${spanLb(A.inch)} and ${spanLb(B.inch)}.`,
     method: {
       equation:
-        "Devine formula: for men, 50 kg + 2.3 kg for each inch of height over 5 feet (60 inches); for women, 45.5 kg + 2.3 kg for each inch over 5 feet. The calculator shows the result as a whole number in the unit you choose.",
+        "Devine formula: for men, about 110 lb plus about 5 lb for each inch of height over 5 feet (60 inches); for women, about 100 lb plus about 5 lb for each inch over 5 feet. Exactly, that is 50 kg or 45.5 kg plus 2.3 kg per inch. The calculator shows the result as a whole number in the unit you choose.",
       inputs: "Sex and height.",
       excludes:
         "It does not use age, current weight, muscle mass, body frame or medical conditions.",
@@ -338,7 +338,7 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
       },
       {
         q: "How much does an extra inch of height change the result?",
-        a: `Each inch over 5 feet adds 2.3 kg (about 5 lb) to the Devine result. For men, going from ${ftin(67)} to ${ftin(71)}, 4 inches taller, moves the result from ${devineLb("male", 67)} lb to ${devineLb("male", 71)} lb.`,
+        a: `Each inch over 5 feet adds about 5 lb (2.3 kg) to the Devine result. For men, going from ${ftin(67)} to ${ftin(71)}, 4 inches taller, moves the result from ${devineLb("male", 67)} lb to ${devineLb("male", 71)} lb.`,
       },
     ],
     limits: LIMITS,
