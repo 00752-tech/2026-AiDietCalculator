@@ -12,6 +12,9 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
+import { CopyResultsButton } from "@/components/tools/copy-results"
+import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
+import { REFERENCE_PROFILES, exampleLabel, type ReferenceKey } from "@/lib/reference-profiles"
 import {
   type Sex,
   type Activity,
@@ -36,6 +39,16 @@ export function CalorieCalculatorForm() {
   const [goal, setGoal] = useState<Goal>("lose")
   const [result, setResult] = useState<{ tdee: number; target: number } | null>(null)
 
+  const { remember, setRemember, persist } = useRememberInputs((s) => {
+    if (s.units) setUnits(s.units)
+    if (s.sex) setSex(s.sex)
+    if (s.age) setAge(s.age)
+    if (s.height) setHeight(s.height)
+    if (s.weight) setWeight(s.weight)
+    if (s.activity) setActivity(s.activity)
+    if (s.goal) setGoal(s.goal)
+  })
+
   const canSubmit = age && height && weight
 
   function handleUnitToggle(newUnits: UnitSystem) {
@@ -54,20 +67,70 @@ export function CalorieCalculatorForm() {
     setUnits(newUnits)
   }
 
+  function calculate(v: {
+    units: UnitSystem
+    sex: Sex
+    age: string
+    height: string
+    weight: string
+    activity: Activity
+    goal: Goal
+  }) {
+    const heightCm = v.units === "metric" ? Number(v.height) : inchesToCm(Number(v.height))
+    const weightKg = v.units === "metric" ? Number(v.weight) : lbsToKg(Number(v.weight))
+    const bmrValue = calcBmr(v.sex, weightKg, heightCm, Number(v.age))
+    const tdeeValue = calcTdee(bmrValue, v.activity)
+    setResult({ tdee: tdeeValue, target: calorieTarget(tdeeValue, v.goal) })
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!canSubmit) return
-    const heightCm = units === "metric" ? Number(height) : inchesToCm(Number(height))
-    const weightKg = units === "metric" ? Number(weight) : lbsToKg(Number(weight))
-    const bmrValue = calcBmr(sex, weightKg, heightCm, Number(age))
-    const tdeeValue = calcTdee(bmrValue, activity)
-    setResult({ tdee: tdeeValue, target: calorieTarget(tdeeValue, goal) })
+    persist({ units, sex, age, height, weight, activity, goal })
+    calculate({ units, sex, age, height, weight, activity, goal })
+  }
+
+  // Example buttons fill the form and calculate in one tap. They never save to the device.
+  function applyExample(key: ReferenceKey) {
+    const p = REFERENCE_PROFILES[key]
+    const v = {
+      units: "imperial" as const,
+      sex: p.sex,
+      age: String(p.age),
+      height: String(p.inch),
+      weight: String(p.lb),
+      activity: "sedentary" as const,
+      goal: "maintain" as const,
+    }
+    setUnits(v.units)
+    setSex(v.sex)
+    setAge(v.age)
+    setHeight(v.height)
+    setWeight(v.weight)
+    setActivity(v.activity)
+    setGoal(v.goal)
+    calculate(v)
   }
 
   return (
     <div className="rounded-2xl border border-[#0F1B2A]/10 bg-white p-6 shadow-sm md:p-8">
       {!result ? (
         <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="rounded-lg bg-[#F7F9FA] p-3">
+            <p className="mb-2 text-xs text-[#0F1B2A]/60">Same weight, different calories. Try both examples:</p>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              {(Object.keys(REFERENCE_PROFILES) as ReferenceKey[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => applyExample(key)}
+                  className="rounded-full border border-[#0E7C7B]/40 px-3 py-1.5 text-left text-xs font-medium text-[#0B5F5E] transition-colors hover:bg-[#E3F3F2]"
+                >
+                  {exampleLabel(REFERENCE_PROFILES[key])}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="flex gap-2 border-b border-[#0F1B2A]/10 pb-4">
             <button
               type="button"
@@ -140,6 +203,7 @@ export function CalorieCalculatorForm() {
               </SelectContent>
             </Select>
           </div>
+          <RememberToggle checked={remember} onChange={setRemember} />
           <Button type="submit" className="w-full rounded-full bg-[#0E7C7B] py-6 text-base font-medium text-white hover:bg-[#0E7C7B]/90">
             Calculate Calories
           </Button>
@@ -156,6 +220,10 @@ export function CalorieCalculatorForm() {
               <span className="text-2xl text-[#4FD1D0]">{result.target} kcal/day</span>
             </div>
           </div>
+          <CopyResultsButton
+            summary={`My estimated maintenance calories: ${result.tdee.toLocaleString("en-US")} kcal/day. Target for my goal: ${result.target.toLocaleString("en-US")} kcal/day.`}
+            path="/tools/calorie-calculator"
+          />
           <AffiliateBridge calculator="calorie" personal={{ target: result.target, goal }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
             Recalculate

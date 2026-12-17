@@ -12,6 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
+import { CopyResultsButton } from "@/components/tools/copy-results"
+import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { type Goal, proteinTarget, lbsToKg } from "@/lib/calculators"
 
 type UnitSystem = "metric" | "imperial"
@@ -21,6 +23,12 @@ export function ProteinCalculatorForm() {
   const [weight, setWeight] = useState("")
   const [goal, setGoal] = useState<Goal>("lose")
   const [result, setResult] = useState<number | null>(null)
+
+  const { remember, setRemember, persist } = useRememberInputs((s) => {
+    if (s.units) setUnits(s.units)
+    if (s.weight) setWeight(s.weight)
+    if (s.goal) setGoal(s.goal)
+  })
 
   function handleUnitToggle(newUnits: UnitSystem) {
     if (!weight) {
@@ -39,6 +47,7 @@ export function ProteinCalculatorForm() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!weight) return
+    persist({ units, weight, goal })
     const weightKg = units === "metric" ? Number(weight) : lbsToKg(Number(weight))
     setResult(proteinTarget(weightKg, goal))
   }
@@ -80,12 +89,13 @@ export function ProteinCalculatorForm() {
             <Select value={goal} onValueChange={(v) => setGoal(v as Goal)}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="lose">Lose fat (preserve muscle)</SelectItem>
+                <SelectItem value="lose">Lose weight</SelectItem>
                 <SelectItem value="maintain">Maintain</SelectItem>
                 <SelectItem value="gain">Build muscle</SelectItem>
               </SelectContent>
             </Select>
           </div>
+          <RememberToggle checked={remember} onChange={setRemember} />
           <Button type="submit" className="w-full rounded-full bg-[#0E7C7B] py-6 text-base font-medium text-white hover:bg-[#0E7C7B]/90">
             Calculate Protein Target
           </Button>
@@ -96,6 +106,10 @@ export function ProteinCalculatorForm() {
             <p className="font-mono text-6xl font-light text-[#0F1B2A]">{result}g</p>
             <p className="mt-3 text-lg text-[#0F1B2A]/60">recommended protein per day</p>
           </div>
+          <CopyResultsButton
+            summary={`My estimated daily protein target: ${result} g.`}
+            path="/tools/protein-calculator"
+          />
           <AffiliateBridge calculator="protein" personal={{ proteinG: result, goal }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
             Recalculate

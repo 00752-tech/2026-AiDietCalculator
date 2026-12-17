@@ -1,9 +1,11 @@
 import Link from "next/link"
 import { TOOL_CONTENT, type ToolSlug } from "@/lib/tool-content"
 import { webApplicationSchema } from "@/lib/schema"
+import { TOOL_SOURCES } from "@/lib/tool-sources"
 
 export function ToolContent({ slug }: { slug: ToolSlug }) {
   const c = TOOL_CONTENT[slug]
+  const s = TOOL_SOURCES[slug]
 
   // Built from the same strings that are rendered below, so the FAQ markup always matches the visible text.
   const faqSchema = {
@@ -80,6 +82,29 @@ export function ToolContent({ slug }: { slug: ToolSlug }) {
             <li key={l}>{l}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-serif text-2xl text-[#0F1B2A]">Sources and notes</h2>
+        <ul className="list-disc space-y-2 pl-6">
+          {s.sources.map((src) => (
+            <li key={src.href}>
+              {src.cite}{" "}
+              <a
+                href={src.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open source: ${src.short}`}
+                className="text-[#0E7C7B] underline underline-offset-4"
+              >
+                Open the source
+              </a>
+            </li>
+          ))}
+        </ul>
+        {s.notes.map((note) => (
+          <p key={note}>{note}</p>
+        ))}
       </section>
 
       {/* VIDEO SLOT: Add YouTube Short for this calculator here, with transcript below */}
