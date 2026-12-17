@@ -68,32 +68,32 @@ const METABOLIC_COMPOUNDS = [
     tag: "Featured Formula Ingredient",
     badgeColor: "bg-amber-100 text-amber-700 border-amber-200",
     description:
-      "A proprietary ingredient identified as part of the Gluco6 formula. Refer to the product label and manufacturer materials for its composition and details.",
-    target: "Ingredient listed in the formula",
+      "A prebiotic fiber ingredient (L-arabinose) listed in the Gluco6 proprietary blend. The label gives the blend as 525 mg per capsule but does not list the amount of each ingredient in it.",
+    target: "Part of the 525 mg proprietary blend",
   },
   {
     name: "TeaCrine",
     tag: "Branded Ingredient",
     badgeColor: "bg-purple-100 text-purple-700 border-purple-200",
     description:
-      "A branded ingredient identified in the Gluco6 formula. Refer to the product label and manufacturer materials for its specifications.",
-    target: "Ingredient listed in the formula",
+      "A branded form of theacrine, listed in the Gluco6 proprietary blend. The label does not list its individual amount.",
+    target: "Part of the 525 mg proprietary blend",
   },
   {
     name: "Gymnema Sylvestre",
     tag: "Botanical Ingredient",
     badgeColor: "bg-blue-100 text-blue-700 border-blue-200",
     description:
-      "A botanical ingredient listed in the Gluco6 formula. Refer to the product label and manufacturer materials for details.",
-    target: "Ingredient listed in the formula",
+      "Gymnema sylvestre leaf, listed in the Gluco6 proprietary blend. The label does not list its individual amount.",
+    target: "Part of the 525 mg proprietary blend",
   },
   {
     name: "Chromium",
-    tag: "Essential Trace Mineral",
+    tag: "Trace Mineral",
     badgeColor: "bg-emerald-100 text-emerald-700 border-emerald-200",
     description:
-      "An essential trace mineral listed in the Gluco6 formula. Refer to the product label and manufacturer materials for details.",
-    target: "Ingredient listed in the formula",
+      "Listed on its own on the label as chromium (as chromium niacinate), 1 mg per capsule.",
+    target: "1 mg per capsule, listed separately",
   },
 ]
 
@@ -181,9 +181,13 @@ export default function HomePage() {
             </h2>
 
             <p className="mt-3 text-sm md:text-base text-slate-600">
-              Explore the ingredients listed in the Gluco6 formula. The
-              descriptions below provide general ingredient information and
-              are not promises of specific health outcomes.
+              Gluco6 is a dietary supplement, not a prescription medication
+              or a substitute for medical care. The cards below describe
+              ingredients listed on the Gluco6 label and give general
+              information only, not promises of specific health outcomes.
+              The label advises against use by anyone under 18 or who is
+              pregnant or nursing, and recommends consulting a physician
+              first if you take medication or have a medical condition.
             </p>
 
             {/* Micro Affiliate Disclaimer */}
@@ -260,9 +264,11 @@ export default function HomePage() {
               thumbnailAlt="Watch the Gluco6 cinematic product showcase"
             />
 
-            <p className="mt-3 text-center text-xs text-slate-400">
-              Review the product ingredients and details before deciding
-              whether Gluco6 is right for you.
+            <p className="mt-3 text-center text-xs text-slate-500">
+              Gluco6 is a dietary supplement. The label lists 30 capsules per
+              bottle and a suggested use of one capsule once a day. The
+              button below opens the seller&apos;s website in a new tab, where
+              you can review the full label yourself.
             </p>
           </div>
 
