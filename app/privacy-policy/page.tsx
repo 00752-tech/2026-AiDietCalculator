@@ -65,6 +65,11 @@ export default function PrivacyPolicyPage() {
         We do not set our own cookies to identify or track you. The third-party services described below, such as the
         video player, Google and our affiliate network, may set or read their own cookies under their own policies.
       </p>
+      <p>
+        If you tick &quot;Remember my numbers on this device&quot; on a calculator, the numbers you entered are saved in
+        your browser&apos;s local storage on your own device so the form can be pre-filled next time. They are not sent to
+        us or to anyone else, and unticking the box erases them. If you never tick the box, nothing is saved.
+      </p>
 
       <h2>Third-party services</h2>
       <ul>

@@ -96,7 +96,7 @@ export default function AboutPage() {
 
       <h2>Your privacy</h2>
       <p>
-        The calculators run in your browser and the values you enter are not sent to our servers. Read the{" "}
+        The calculators run in your browser and the values you enter are not sent to our servers. If you choose &quot;Remember my numbers&quot;, they stay in your own browser only. Read the{" "}
         <a href="/privacy-policy">privacy policy</a> for details.
       </p>
 

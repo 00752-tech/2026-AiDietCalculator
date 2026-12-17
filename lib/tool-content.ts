@@ -16,6 +16,7 @@ import {
   lbsToKg,
   kgToLbs,
 } from "@/lib/calculators"
+import { REFERENCE_PROFILES } from "@/lib/reference-profiles"
 
 export type ToolSlug = "calorie" | "bmr" | "macro" | "protein" | "bmi" | "ideal-weight"
 
@@ -39,8 +40,8 @@ const diff = (d: number) => (d > 0 ? `+${d}` : String(d))
 
 // Two reference profiles, entered the way a US visitor would enter them (inches and pounds).
 // The calorie and BMR pages and the short videos use these same two people.
-const A = { sex: "male", age: 30, inch: 71, lb: 176 } as const
-const B = { sex: "female", age: 50, inch: 63, lb: 176 } as const
+const A = REFERENCE_PROFILES.a
+const B = REFERENCE_PROFILES.b
 const kgA = lbsToKg(A.lb)
 const cmA = inchesToCm(A.inch)
 const kgB = lbsToKg(B.lb)

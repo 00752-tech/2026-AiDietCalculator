@@ -12,6 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
+import { CopyResultsButton } from "@/components/tools/copy-results"
+import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { type Sex, idealWeightKg, inchesToCm, kgToLbs } from "@/lib/calculators"
 
 type UnitSystem = "metric" | "imperial"
@@ -21,6 +23,12 @@ export function IdealWeightCalculatorForm() {
   const [sex, setSex] = useState<Sex>("female")
   const [height, setHeight] = useState("")
   const [result, setResult] = useState<number | null>(null)
+
+  const { remember, setRemember, persist } = useRememberInputs((s) => {
+    if (s.units) setUnits(s.units)
+    if (s.sex) setSex(s.sex)
+    if (s.height) setHeight(s.height)
+  })
 
   function handleUnitToggle(newUnits: UnitSystem) {
     if (!height) {
@@ -39,6 +47,7 @@ export function IdealWeightCalculatorForm() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!height) return
+    persist({ units, sex, height })
     const heightCm = units === "metric" ? Number(height) : inchesToCm(Number(height))
     const weightKg = idealWeightKg(sex, heightCm)
     const rawResult = units === "metric" ? weightKg : kgToLbs(weightKg)
@@ -91,6 +100,7 @@ export function IdealWeightCalculatorForm() {
             <Label htmlFor="height">Height ({units === "metric" ? "cm" : "in"})</Label>
             <Input id="height" type="number" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} placeholder={units === "metric" ? "178" : "70"} />
           </div>
+          <RememberToggle checked={remember} onChange={setRemember} />
           <Button type="submit" className="w-full rounded-full bg-[#0E7C7B] py-6 text-base font-medium text-white hover:bg-[#0E7C7B]/90">
             Calculate Ideal Weight
           </Button>
@@ -101,6 +111,10 @@ export function IdealWeightCalculatorForm() {
             <p className="font-mono text-6xl font-light text-[#0F1B2A]">{result} {unitLabel}</p>
             <p className="mt-3 text-base leading-relaxed text-[#0F1B2A]/60">estimated ideal weight (Devine formula)</p>
           </div>
+          <CopyResultsButton
+            summary={`My estimated reference weight (Devine formula): ${result} ${unitLabel}.`}
+            path="/tools/ideal-weight-calculator"
+          />
           <AffiliateBridge calculator="ideal-weight" personal={{ weight: result, weightUnit: unitLabel }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
             Recalculate

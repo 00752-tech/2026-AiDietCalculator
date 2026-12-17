@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
+import { CopyResultsButton } from "@/components/tools/copy-results"
+import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { bmi, bmiCategory, inchesToCm, lbsToKg } from "@/lib/calculators"
 
 type UnitSystem = "metric" | "imperial"
@@ -14,6 +16,12 @@ export function BmiCalculatorForm() {
   const [height, setHeight] = useState("")
   const [weight, setWeight] = useState("")
   const [result, setResult] = useState<{ value: number; label: string; color: string } | null>(null)
+
+  const { remember, setRemember, persist } = useRememberInputs((s) => {
+    if (s.units) setUnits(s.units)
+    if (s.height) setHeight(s.height)
+    if (s.weight) setWeight(s.weight)
+  })
 
   function handleUnitToggle(newUnits: UnitSystem) {
     if (!height || !weight) {
@@ -34,6 +42,7 @@ export function BmiCalculatorForm() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!height || !weight) return
+    persist({ units, height, weight })
     const heightCm = units === "metric" ? Number(height) : inchesToCm(Number(height))
     const weightKg = units === "metric" ? Number(weight) : lbsToKg(Number(weight))
     const value = bmi(weightKg, heightCm)
@@ -78,6 +87,7 @@ export function BmiCalculatorForm() {
               <Input id="weight" type="number" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder={units === "metric" ? "68" : "150"} />
             </div>
           </div>
+          <RememberToggle checked={remember} onChange={setRemember} />
           <Button type="submit" className="w-full rounded-full bg-[#0E7C7B] py-6 text-base font-medium text-white hover:bg-[#0E7C7B]/90">
             Calculate BMI
           </Button>
@@ -93,6 +103,10 @@ export function BmiCalculatorForm() {
           <p className="text-sm leading-relaxed text-[#0F1B2A]/60">
             BMI doesn&apos;t account for muscle mass or frame size — it&apos;s a starting point, not a diagnosis.
           </p>
+          <CopyResultsButton
+            summary={`My BMI: ${result.value} (${result.label}). BMI is a screening number, not a diagnosis.`}
+            path="/tools/bmi-calculator"
+          />
           <AffiliateBridge calculator="bmi" personal={{ bmi: result.value }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
             Recalculate

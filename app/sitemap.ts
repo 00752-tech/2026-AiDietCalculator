@@ -33,6 +33,11 @@ function getAppRoutes(dir: string, baseDir = dir): string[] {
   return routes
 }
 
+// Bump DEFAULT_LASTMOD when page content really changes, or add a route to LASTMOD_BY_ROUTE when only one page did.
+// Keep it honest: search engines ignore lastmod once it stops matching real changes.
+const DEFAULT_LASTMOD = '2026-12-16'
+const LASTMOD_BY_ROUTE: Record<string, string> = {}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://aidietcalculator.com'
   const appDir = path.join(process.cwd(), 'app')
@@ -41,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticAppRoutes = getAppRoutes(appDir)
   const sitemapEntries: MetadataRoute.Sitemap = staticAppRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
+    lastModified: LASTMOD_BY_ROUTE[route] ?? DEFAULT_LASTMOD,
     changeFrequency: route === '' ? 'daily' : 'weekly',
     priority: route === '' ? 1.0 : 0.8,
   }))

@@ -12,6 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
+import { CopyResultsButton } from "@/components/tools/copy-results"
+import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { type Sex, bmr as calcBmr, inchesToCm, lbsToKg } from "@/lib/calculators"
 
 type UnitSystem = "metric" | "imperial"
@@ -23,6 +25,14 @@ export function BmrCalculatorForm() {
   const [height, setHeight] = useState("")
   const [weight, setWeight] = useState("")
   const [result, setResult] = useState<number | null>(null)
+
+  const { remember, setRemember, persist } = useRememberInputs((s) => {
+    if (s.units) setUnits(s.units)
+    if (s.sex) setSex(s.sex)
+    if (s.age) setAge(s.age)
+    if (s.height) setHeight(s.height)
+    if (s.weight) setWeight(s.weight)
+  })
 
   const canSubmit = age && height && weight
 
@@ -45,6 +55,7 @@ export function BmrCalculatorForm() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!canSubmit) return
+    persist({ units, sex, age, height, weight })
     const heightCm = units === "metric" ? Number(height) : inchesToCm(Number(height))
     const weightKg = units === "metric" ? Number(weight) : lbsToKg(Number(weight))
     setResult(calcBmr(sex, weightKg, heightCm, Number(age)))
@@ -104,6 +115,7 @@ export function BmrCalculatorForm() {
               <Input id="weight" type="number" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder={units === "metric" ? "69.5" : "153"} />
             </div>
           </div>
+          <RememberToggle checked={remember} onChange={setRemember} />
           <Button type="submit" className="w-full rounded-full bg-[#0E7C7B] py-6 text-base font-medium text-white hover:bg-[#0E7C7B]/90">
             Calculate BMR
           </Button>
@@ -114,6 +126,10 @@ export function BmrCalculatorForm() {
             <p className="font-mono text-6xl font-light text-[#0F1B2A]">{result}</p>
             <p className="mt-3 text-base leading-relaxed text-[#0F1B2A]/60">kcal/day at complete rest (Mifflin-St Jeor)</p>
           </div>
+          <CopyResultsButton
+            summary={`My estimated resting metabolic rate (BMR): ${result.toLocaleString("en-US")} kcal/day.`}
+            path="/tools/bmr-calculator"
+          />
           <AffiliateBridge calculator="bmr" personal={{ bmr: result }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
             Recalculate
