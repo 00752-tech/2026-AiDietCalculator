@@ -191,8 +191,8 @@ export default function HomePage() {
             </p>
 
             {/* Micro Affiliate Disclaimer */}
-            <p className="mt-3 text-[11px] leading-normal text-slate-400">
-              <span className="font-semibold uppercase tracking-wider text-slate-500">
+            <p className="mt-3 text-xs leading-normal text-slate-600">
+              <span className="font-semibold uppercase tracking-wider text-slate-700">
                 Affiliate Disclosure:
               </span>{" "}
               Content is for educational purposes. We may receive compensation
