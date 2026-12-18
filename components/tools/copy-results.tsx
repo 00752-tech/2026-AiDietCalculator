@@ -7,6 +7,17 @@ const BASE = "https://aidietcalculator.com"
 const BTN =
   "rounded-full border border-[#0E7C7B]/40 px-4 py-2 text-xs font-semibold text-[#0B5F5E] transition-colors hover:bg-[#E3F3F2]"
 
+function saveFile(part: BlobPart, type: string, name: string) {
+  const url = URL.createObjectURL(new Blob([part], { type }))
+  const a = document.createElement("a")
+  a.href = url
+  a.download = name
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  setTimeout(() => URL.revokeObjectURL(url), 4000)
+}
+
 export function CopyResultsButton({
   summary,
   path,
@@ -50,18 +61,23 @@ export function CopyResultsButton({
     if (!sheet) return
     try {
       const { buildNumbersWorkbook } = await import("@/lib/numbers-sheet")
-      const bytes = buildNumbersWorkbook(sheet)
-      const blob = new Blob([bytes as BlobPart], {
-        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement("a")
-      a.href = url
-      a.download = `${sheet.fileName}.xlsx`
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      setTimeout(() => URL.revokeObjectURL(url), 4000)
+      saveFile(
+        buildNumbersWorkbook(sheet) as BlobPart,
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        `${sheet.fileName}.xlsx`,
+      )
+      setDl("done")
+      setTimeout(() => setDl("idle"), 2500)
+    } catch {
+      setDl("error")
+    }
+  }
+
+  async function downloadCsv() {
+    if (!sheet) return
+    try {
+      const { buildNumbersCsv } = await import("@/lib/numbers-sheet")
+      saveFile(buildNumbersCsv(sheet), "text/csv;charset=utf-8", `${sheet.fileName}.csv`)
       setDl("done")
       setTimeout(() => setDl("idle"), 2500)
     } catch {
@@ -83,9 +99,16 @@ export function CopyResultsButton({
       </div>
       {sheet && (
         <p className="text-xs text-[#0F1B2A]/50">
-          {dl === "error"
-            ? "The download did not start in this browser. Try copying your results instead."
-            : "The spreadsheet is built in your browser. Nothing is sent anywhere."}
+          {dl === "error" ? (
+            "The download did not start in this browser. Try copying your results instead."
+          ) : (
+            <>
+              Built in your browser. Nothing is sent anywhere. No Excel?{" "}
+              <button type="button" onClick={downloadCsv} className="underline underline-offset-2 hover:text-[#0B5F5E]">
+                Download as CSV
+              </button>
+            </>
+          )}
         </p>
       )}
       {state === "manual" && (
