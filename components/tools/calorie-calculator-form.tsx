@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
+import { inputRows } from "@/lib/sheet-inputs"
 import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { REFERENCE_PROFILES, exampleLabel, type ReferenceKey } from "@/lib/reference-profiles"
 import {
@@ -223,6 +224,18 @@ export function CalorieCalculatorForm() {
           <CopyResultsButton
             summary={`My estimated maintenance calories: ${result.tdee.toLocaleString("en-US")} kcal/day. Target for my goal: ${result.target.toLocaleString("en-US")} kcal/day.`}
             path="/tools/calorie-calculator"
+            sheet={{
+              fileName: "my-calorie-numbers",
+              title: "Calorie calculator",
+              path: "/tools/calorie-calculator",
+              method: "Mifflin-St Jeor equation with standard activity multipliers (see the calculator page)",
+              inputs: inputRows({ units, sex, age, height, weight, activity, goal }),
+              results: [
+                ["Maintenance calories (kcal/day)", result.tdee],
+                ["Daily target for my goal (kcal/day)", result.target],
+              ],
+              log: { weightUnit: units === "metric" ? "kg" : "lb" },
+            }}
           />
           <AffiliateBridge calculator="calorie" personal={{ target: result.target, goal }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">

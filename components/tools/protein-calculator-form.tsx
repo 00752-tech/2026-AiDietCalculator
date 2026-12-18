@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
+import { inputRows } from "@/lib/sheet-inputs"
 import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { type Goal, proteinTarget, lbsToKg } from "@/lib/calculators"
 
@@ -109,6 +110,17 @@ export function ProteinCalculatorForm() {
           <CopyResultsButton
             summary={`My estimated daily protein target: ${result} g.`}
             path="/tools/protein-calculator"
+            sheet={{
+              fileName: "my-protein-numbers",
+              title: "Protein calculator",
+              path: "/tools/protein-calculator",
+              method: "Grams of protein per kg of body weight, by goal",
+              inputs: inputRows({ units, weight, goal }),
+              results: [
+                ["Daily protein target (g)", result],
+              ],
+              log: { weightUnit: units === "metric" ? "kg" : "lb" },
+            }}
           />
           <AffiliateBridge calculator="protein" personal={{ proteinG: result, goal }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">

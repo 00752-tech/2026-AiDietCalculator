@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
+import { inputRows } from "@/lib/sheet-inputs"
 import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { type Sex, bmr as calcBmr, inchesToCm, lbsToKg } from "@/lib/calculators"
 
@@ -129,6 +130,16 @@ export function BmrCalculatorForm() {
           <CopyResultsButton
             summary={`My estimated resting metabolic rate (BMR): ${result.toLocaleString("en-US")} kcal/day.`}
             path="/tools/bmr-calculator"
+            sheet={{
+              fileName: "my-bmr-numbers",
+              title: "BMR calculator",
+              path: "/tools/bmr-calculator",
+              method: "Mifflin-St Jeor equation",
+              inputs: inputRows({ units, sex, age, height, weight }),
+              results: [
+                ["Estimated resting metabolic rate (kcal/day)", result],
+              ],
+            }}
           />
           <AffiliateBridge calculator="bmr" personal={{ bmr: result }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
