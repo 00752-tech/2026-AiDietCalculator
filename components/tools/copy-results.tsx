@@ -1,11 +1,23 @@
 "use client"
 
 import { useState } from "react"
+import type { NumbersSheetSpec } from "@/lib/sheet-inputs"
 
 const BASE = "https://aidietcalculator.com"
+const BTN =
+  "rounded-full border border-[#0E7C7B]/40 px-4 py-2 text-xs font-semibold text-[#0B5F5E] transition-colors hover:bg-[#E3F3F2]"
 
-export function CopyResultsButton({ summary, path }: { summary: string; path: string }) {
+export function CopyResultsButton({
+  summary,
+  path,
+  sheet,
+}: {
+  summary: string
+  path: string
+  sheet?: NumbersSheetSpec
+}) {
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle")
+  const [dl, setDl] = useState<"idle" | "done" | "error">("idle")
   const text = `${summary} Estimate only, not medical advice. Calculate yours: ${BASE}${path}?utm_source=share&utm_medium=copy_results&utm_campaign=my_numbers`
 
   async function copy() {
@@ -34,15 +46,48 @@ export function CopyResultsButton({ summary, path }: { summary: string; path: st
     setState("manual")
   }
 
+  async function download() {
+    if (!sheet) return
+    try {
+      const { buildNumbersWorkbook } = await import("@/lib/numbers-sheet")
+      const bytes = buildNumbersWorkbook(sheet)
+      const blob = new Blob([bytes as BlobPart], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = `${sheet.fileName}.xlsx`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      setTimeout(() => URL.revokeObjectURL(url), 4000)
+      setDl("done")
+      setTimeout(() => setDl("idle"), 2500)
+    } catch {
+      setDl("error")
+    }
+  }
+
   return (
     <div className="space-y-2">
-      <button
-        type="button"
-        onClick={copy}
-        className="rounded-full border border-[#0E7C7B]/40 px-4 py-2 text-xs font-semibold text-[#0B5F5E] transition-colors hover:bg-[#E3F3F2]"
-      >
-        {state === "copied" ? "Copied" : "Copy my results"}
-      </button>
+      <div className="flex flex-wrap justify-center gap-2">
+        <button type="button" onClick={copy} className={BTN}>
+          {state === "copied" ? "Copied" : "Copy my results"}
+        </button>
+        {sheet && (
+          <button type="button" onClick={download} className={BTN}>
+            {dl === "done" ? "Downloaded" : "Download spreadsheet"}
+          </button>
+        )}
+      </div>
+      {sheet && (
+        <p className="text-xs text-[#0F1B2A]/50">
+          {dl === "error"
+            ? "The download did not start in this browser. Try copying your results instead."
+            : "The spreadsheet is built in your browser. Nothing is sent anywhere."}
+        </p>
+      )}
       {state === "manual" && (
         <textarea
           readOnly
@@ -54,7 +99,7 @@ export function CopyResultsButton({ summary, path }: { summary: string; path: st
         />
       )}
       <span role="status" aria-live="polite" className="sr-only">
-        {state === "copied" ? "Results copied" : ""}
+        {state === "copied" ? "Results copied" : dl === "done" ? "Spreadsheet downloaded" : ""}
       </span>
     </div>
   )

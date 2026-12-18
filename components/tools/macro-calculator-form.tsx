@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
+import { inputRows } from "@/lib/sheet-inputs"
 import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import {
   type Sex,
@@ -179,6 +180,20 @@ export function MacroCalculatorForm() {
           <CopyResultsButton
             summary={`My estimated daily macros: ${result.proteinG} g protein, ${result.carbG} g carbohydrate, ${result.fatG} g fat.`}
             path="/tools/macro-calculator"
+            sheet={{
+              fileName: "my-macro-numbers",
+              title: "Macro calculator",
+              path: "/tools/macro-calculator",
+              method: "Mifflin-St Jeor equation, standard activity multipliers, protein per kg of body weight, fat at 28% of calories",
+              inputs: inputRows({ units, sex, age, height, weight, activity, goal }),
+              results: [
+                ["Protein (g/day)", result.proteinG],
+                ["Carbohydrate (g/day)", result.carbG],
+                ["Fat (g/day)", result.fatG],
+                ["Calories from these amounts (approx. kcal/day)", result.proteinG * 4 + result.carbG * 4 + result.fatG * 9],
+              ],
+              log: { weightUnit: units === "metric" ? "kg" : "lb" },
+            }}
           />
           <AffiliateBridge calculator="macro" personal={{ proteinG: result.proteinG, goal }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">

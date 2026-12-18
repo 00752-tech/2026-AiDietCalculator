@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
+import { inputRows } from "@/lib/sheet-inputs"
 import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { bmi, bmiCategory, inchesToCm, lbsToKg } from "@/lib/calculators"
 
@@ -106,6 +107,17 @@ export function BmiCalculatorForm() {
           <CopyResultsButton
             summary={`My BMI: ${result.value} (${result.label}). BMI is a screening number, not a diagnosis.`}
             path="/tools/bmi-calculator"
+            sheet={{
+              fileName: "my-bmi-numbers",
+              title: "BMI calculator",
+              path: "/tools/bmi-calculator",
+              method: "BMI = weight in kg divided by height in metres squared. A screening number, not a diagnosis.",
+              inputs: inputRows({ units, height, weight }),
+              results: [
+                ["BMI", result.value],
+                ["Category (screening only)", result.label],
+              ],
+            }}
           />
           <AffiliateBridge calculator="bmi" personal={{ bmi: result.value }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">

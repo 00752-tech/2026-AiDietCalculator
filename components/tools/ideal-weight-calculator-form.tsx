@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
+import { inputRows } from "@/lib/sheet-inputs"
 import { RememberToggle, useRememberInputs } from "@/components/tools/saved-inputs"
 import { type Sex, idealWeightKg, inchesToCm, kgToLbs } from "@/lib/calculators"
 
@@ -114,6 +115,16 @@ export function IdealWeightCalculatorForm() {
           <CopyResultsButton
             summary={`My estimated reference weight (Devine formula): ${result} ${unitLabel}.`}
             path="/tools/ideal-weight-calculator"
+            sheet={{
+              fileName: "my-reference-weight",
+              title: "Ideal weight calculator",
+              path: "/tools/ideal-weight-calculator",
+              method: "Devine formula (a reference number, not a health target)",
+              inputs: inputRows({ units, sex, height }),
+              results: [
+                [`Reference weight (${unitLabel === "kg" ? "kg" : "lb"})`, result],
+              ],
+            }}
           />
           <AffiliateBridge calculator="ideal-weight" personal={{ weight: result, weightUnit: unitLabel }} />
           <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
