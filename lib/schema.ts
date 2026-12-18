@@ -1,6 +1,8 @@
 // Shared structured data (JSON-LD) for aidietcalculator.com.
 // Organization and WebSite are emitted once, in app/layout.tsx. Pages reference them by @id.
 
+import { TOOL_SOURCES } from "@/lib/tool-sources"
+
 export const SITE_URL = "https://aidietcalculator.com"
 export const ORG_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
@@ -14,6 +16,7 @@ export const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/android-chrome-512x512.png`,
   email: "legal@aidietcalculator.com",
+  sameAs: ["https://www.facebook.com/aidietcalculator"],
 }
 
 export const websiteSchema = {
@@ -106,6 +109,12 @@ export function webApplicationSchema(key: ToolKey) {
     inLanguage: "en-US",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@id": ORG_ID },
+    // The same sources are listed in the visible "Sources and notes" section on the page (lib/tool-sources.ts).
+    isBasedOn: TOOL_SOURCES[key].sources.map((src) => ({
+      "@type": "CreativeWork",
+      name: src.cite,
+      url: src.href,
+    })),
   }
 }
 
