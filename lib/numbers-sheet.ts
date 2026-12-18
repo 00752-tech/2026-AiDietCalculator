@@ -1,10 +1,10 @@
-// Builds the free "my numbers" workbook in the visitor's browser. Loaded only when they click download.
+// Builds the free "my numbers" file in the visitor's browser (.xlsx or .csv). Loaded only when they click download.
 // No projections, no outcome promises: their inputs, their estimates, and an empty log to fill in.
 
 import { buildXlsx, type XCell, type XSheet } from "@/lib/xlsx-lite"
 import type { NumbersSheetSpec } from "@/lib/sheet-inputs"
 
-export function buildNumbersWorkbook(spec: NumbersSheetSpec): Uint8Array {
+function numbersSheets(spec: NumbersSheetSpec): XSheet[] {
   const date = new Date().toISOString().slice(0, 10)
   const rows: XCell[][] = []
   const bold: number[] = []
@@ -35,5 +35,27 @@ export function buildNumbersWorkbook(spec: NumbersSheetSpec): Uint8Array {
     for (let w = 1; w <= 12; w++) logRows.push([w, null, null, null, null])
     sheets.push({ name: "12-week log", rows: logRows, boldRows: [0], widths: [8, 14, 16, 22, 40] })
   }
-  return buildXlsx(sheets)
+  return sheets
+}
+
+export function buildNumbersWorkbook(spec: NumbersSheetSpec): Uint8Array {
+  return buildXlsx(numbersSheets(spec))
+}
+
+// CSV for people without Excel: opens in Notepad, Google Sheets, Numbers and any phone app.
+// One file, so the log (if any) follows the numbers after a blank line.
+const csvCell = (c: XCell): string => {
+  if (c === null) return ""
+  let s = String(c)
+  if (typeof c === "string" && /^[=+\-@\t\r]/.test(s)) s = "'" + s
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+export function buildNumbersCsv(spec: NumbersSheetSpec): string {
+  const lines: string[] = []
+  numbersSheets(spec).forEach((sheet, i) => {
+    if (i > 0) lines.push("", csvCell(sheet.name))
+    for (const r of sheet.rows) lines.push(r.map(csvCell).join(","))
+  })
+  return "\uFEFF" + lines.join("\r\n") + "\r\n"
 }
