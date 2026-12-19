@@ -9,6 +9,7 @@ const SOURCES: Record<string, string> = {
   tt: "tiktok",
   ig: "instagram",
   yt: "youtube",
+  fb: "facebook",
 };
 
 const VIDEOS: Record<string, string> = {

@@ -8,33 +8,33 @@ export type BridgeCalculator = "bmi" | "bmr" | "calorie" | "ideal-weight" | "mac
 const COPY: Record<BridgeCalculator, { headline: string; body: string }> = {
   bmi: {
     headline: "BMI is one measurement, not the whole picture",
-    body: "BMI is a quick screening number based on height and weight. It doesn't reflect muscle mass, body composition, or how your metabolism handles food. These two short videos look at what else is worth understanding.",
+    body: "BMI is a quick screening number based on height and weight. It doesn't reflect muscle mass or body composition. Some people also read supplement labels as part of their routine. If you're curious, here are two short videos and the full Gluco6 label so you can judge for yourself.",
   },
   bmr: {
     headline: "Your resting rate is only one part of the equation",
-    body: "BMR estimates the energy your body uses at rest. It's a useful baseline, but it doesn't describe every aspect of metabolic health. These two short videos explore the wider picture.",
+    body: "BMR estimates the energy your body uses at rest. It's a useful baseline for planning, not a complete picture. Some people also read supplement labels as part of their routine. If you're curious, here are two short videos and the full Gluco6 label so you can judge for yourself.",
   },
   calorie: {
     headline: "A calorie target is a starting point",
-    body: "Your calorie target gives you a practical baseline. Metabolic health involves more than how much you eat, including what you eat and how your body responds to it. These short videos explain more.",
+    body: "Your calorie target gives you a practical baseline for planning. Some people also read supplement labels as part of their routine. If you're curious, here are two short videos and the full Gluco6 label so you can judge for yourself.",
   },
   "ideal-weight": {
     headline: "A calculated weight is a reference, not a verdict",
-    body: "Ideal weight formulas produce an estimate from height and sex. They don't reflect body composition or overall health. These short videos look at the bigger metabolic picture.",
+    body: "Ideal weight formulas produce an estimate from height and sex. They don't reflect body composition or overall health. Some people also read supplement labels as part of their routine. If you're curious, here are two short videos and the full Gluco6 label so you can judge for yourself.",
   },
   macro: {
     headline: "Macro targets organize your nutrition, not the whole story",
-    body: "Protein, carbohydrate and fat targets help you structure your meals. They don't tell the full story of how your body handles energy and food. These short videos go further.",
+    body: "Protein, carbohydrate and fat targets help you structure your meals. Some people also read supplement labels as part of their routine. If you're curious, here are two short videos and the full Gluco6 label so you can judge for yourself.",
   },
   protein: {
     headline: "Protein is one important piece of nutrition",
-    body: "Your protein target is one component of a balanced approach. It isn't a complete picture of metabolic health. These short videos explore what else is worth knowing.",
+    body: "Your protein target is one component of a balanced approach. Some people also read supplement labels as part of their routine. If you're curious, here are two short videos and the full Gluco6 label so you can judge for yourself.",
   },
 }
 
 const DEFAULT_COPY = {
-  headline: "Calorie tracking is only part of the picture",
-  body: "Your numbers give you a useful baseline, but metabolic health involves more than calories alone. If you'd like to explore further, here's a closer look at Gluco6.",
+  headline: "A calorie estimate is a starting point",
+  body: "Your numbers give you a useful baseline. Some people also read supplement labels as part of their routine. If you're curious, here's a closer look at Gluco6.",
 }
 
 export interface PersonalStats {
@@ -52,19 +52,19 @@ function personalCopy(p?: PersonalStats) {
   if (p.weight && p.weightUnit) {
     return {
       headline: `Your reference weight: ${p.weight} ${p.weightUnit}`,
-      body: "That's a formula-based reference from your height and sex, not a verdict on your health. If you're curious about supplements some people add alongside diet and exercise, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
+      body: "That's a formula-based reference from your height and sex, not a verdict on your health. Some people also read supplement labels as part of their routine. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
     }
   }
   if (p.bmi) {
     return {
       headline: `Your BMI: ${p.bmi}`,
-      body: "BMI is a rough screening number and doesn't reflect muscle or body composition. If you're curious about supplements some people add alongside diet and exercise, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
+      body: "BMI is a rough screening number and doesn't reflect muscle or body composition. Some people also read supplement labels as part of their routine. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
     }
   }
   if (p.bmr && !p.target && !p.proteinG) {
     return {
       headline: `Your resting rate: ${p.bmr.toLocaleString("en-US")} kcal per day`,
-      body: "That's an estimate of the energy your body uses at rest. If you're curious about supplements some people add to their routine, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
+      body: "That's an estimate of the energy your body uses at rest. Some people also read supplement labels as part of their routine. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself.",
     }
   }
   const parts: string[] = []
@@ -73,9 +73,7 @@ function personalCopy(p?: PersonalStats) {
   if (parts.length === 0) return null
   const headline = `Your plan: ${parts.join(" and ")} per day`
   const body =
-    p.goal === "lose"
-      ? "Sticking to a calorie deficit is where many people struggle, with hunger and energy dips between meals. Some people also look at supplement labels. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
-      : "Your numbers are a practical baseline. Some people also look at supplement labels. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
+    "Your numbers are a practical baseline. Some people also look at supplement labels. If you're curious, here's the full ingredient list and label for Gluco6 so you can judge for yourself."
   return { headline, body }
 }
 
@@ -101,7 +99,7 @@ export function AffiliateBridge({ calculator, personal }: AffiliateBridgeProps) 
       <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0E7C7B]">
         ✦ Recommended Next Step For Your Results
       </p>
-      <h3 className="mb-3 font-serif text-2xl text-[#0F1B2A]">{copy.headline}</h3>
+      <h2 className="mb-3 font-serif text-2xl text-[#0F1B2A]">{copy.headline}</h2>
       <p className="mx-auto mb-5 max-w-sm text-base leading-relaxed text-[#0F1B2A]/70">{copy.body}</p>
 
       {calculator && (
