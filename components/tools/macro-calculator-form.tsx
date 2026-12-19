@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { SEX_ITEMS, ACTIVITY_ITEMS, GOAL_ITEMS, goalNote } from "@/lib/select-labels"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
 import { inputRows } from "@/lib/sheet-inputs"
@@ -115,7 +116,7 @@ export function MacroCalculatorForm() {
             </div>
             <div>
               <Label>Sex</Label>
-              <Select value={sex} onValueChange={(v) => setSex(v as Sex)}>
+              <Select items={SEX_ITEMS} value={sex} onValueChange={(v) => setSex(v as Sex)}>
                 <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="female">Female</SelectItem>
@@ -136,7 +137,7 @@ export function MacroCalculatorForm() {
           </div>
           <div>
             <Label>Activity level</Label>
-            <Select value={activity} onValueChange={(v) => setActivity(v as Activity)}>
+            <Select items={ACTIVITY_ITEMS} value={activity} onValueChange={(v) => setActivity(v as Activity)}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 {(Object.keys(ACTIVITY_LABELS) as Activity[]).map((key) => (
@@ -147,7 +148,7 @@ export function MacroCalculatorForm() {
           </div>
           <div>
             <Label>Goal</Label>
-            <Select value={goal} onValueChange={(v) => setGoal(v as Goal)}>
+            <Select items={GOAL_ITEMS} value={goal} onValueChange={(v) => setGoal(v as Goal)}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="lose">Lose weight</SelectItem>
@@ -155,6 +156,7 @@ export function MacroCalculatorForm() {
                 <SelectItem value="gain">Gain weight</SelectItem>
               </SelectContent>
             </Select>
+            <p className="mt-1.5 text-xs text-[#0F1B2A]/60">{goalNote(goal)}</p>
           </div>
           <RememberToggle checked={remember} onChange={setRemember} />
           <Button type="submit" className="w-full rounded-full bg-[#0E7C7B] py-6 text-base font-medium text-white hover:bg-[#0E7C7B]/90">

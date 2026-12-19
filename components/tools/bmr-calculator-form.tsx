@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { SEX_ITEMS } from "@/lib/select-labels"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
 import { inputRows } from "@/lib/sheet-inputs"
@@ -97,7 +98,7 @@ export function BmrCalculatorForm() {
             </div>
             <div>
               <Label>Sex</Label>
-              <Select value={sex} onValueChange={(v) => setSex(v as Sex)}>
+              <Select items={SEX_ITEMS} value={sex} onValueChange={(v) => setSex(v as Sex)}>
                 <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="female">Female</SelectItem>
