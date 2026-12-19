@@ -65,7 +65,7 @@ export function ProteinCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "metric"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               kg
@@ -76,7 +76,7 @@ export function ProteinCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "imperial"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               lbs
@@ -89,7 +89,7 @@ export function ProteinCalculatorForm() {
           <div>
             <Label>Goal</Label>
             <Select items={PROTEIN_GOAL_ITEMS} value={goal} onValueChange={(v) => setGoal(v as Goal)}>
-              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label="Goal" className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="lose">Lose weight</SelectItem>
                 <SelectItem value="maintain">Maintain</SelectItem>
@@ -106,7 +106,7 @@ export function ProteinCalculatorForm() {
         <div className="space-y-6 text-center">
           <div>
             <p className="font-mono text-6xl font-light text-[#0F1B2A]">{result}g</p>
-            <p className="mt-3 text-lg text-[#0F1B2A]/60">recommended protein per day</p>
+            <p className="mt-3 text-lg text-[#0F1B2A]/70">recommended protein per day</p>
           </div>
           <CopyResultsButton
             summary={`My estimated daily protein target: ${result} g.`}
@@ -124,7 +124,7 @@ export function ProteinCalculatorForm() {
             }}
           />
           <AffiliateBridge calculator="protein" personal={{ proteinG: result, goal }} />
-          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
+          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/70 underline underline-offset-4">
             Recalculate
           </button>
         </div>

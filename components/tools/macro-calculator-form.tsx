@@ -92,7 +92,7 @@ export function MacroCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "metric"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               cm/kg
@@ -103,7 +103,7 @@ export function MacroCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "imperial"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               in/lbs
@@ -117,7 +117,7 @@ export function MacroCalculatorForm() {
             <div>
               <Label>Sex</Label>
               <Select items={SEX_ITEMS} value={sex} onValueChange={(v) => setSex(v as Sex)}>
-                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Sex" className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="female">Female</SelectItem>
                   <SelectItem value="male">Male</SelectItem>
@@ -138,7 +138,7 @@ export function MacroCalculatorForm() {
           <div>
             <Label>Activity level</Label>
             <Select items={ACTIVITY_ITEMS} value={activity} onValueChange={(v) => setActivity(v as Activity)}>
-              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label="Activity level" className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 {(Object.keys(ACTIVITY_LABELS) as Activity[]).map((key) => (
                   <SelectItem key={key} value={key}>{ACTIVITY_LABELS[key]}</SelectItem>
@@ -149,14 +149,14 @@ export function MacroCalculatorForm() {
           <div>
             <Label>Goal</Label>
             <Select items={GOAL_ITEMS} value={goal} onValueChange={(v) => setGoal(v as Goal)}>
-              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label="Goal" className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="lose">Lose weight</SelectItem>
                 <SelectItem value="maintain">Maintain weight</SelectItem>
                 <SelectItem value="gain">Gain weight</SelectItem>
               </SelectContent>
             </Select>
-            <p className="mt-1.5 text-xs text-[#0F1B2A]/60">{goalNote(goal)}</p>
+            <p className="mt-1.5 text-xs text-[#0F1B2A]/70">{goalNote(goal)}</p>
           </div>
           <RememberToggle checked={remember} onChange={setRemember} />
           <Button type="submit" className="w-full rounded-full bg-[#0E7C7B] py-6 text-base font-medium text-white hover:bg-[#0E7C7B]/90">
@@ -198,7 +198,7 @@ export function MacroCalculatorForm() {
             }}
           />
           <AffiliateBridge calculator="macro" personal={{ proteinG: result.proteinG, goal }} />
-          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
+          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/70 underline underline-offset-4">
             Recalculate
           </button>
         </div>

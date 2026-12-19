@@ -114,7 +114,7 @@ export function AffiliateBridge({ calculator, personal }: AffiliateBridgeProps) 
               thumbnailAlt="Watch: why accurate calorie tracking is only part of the equation"
               onOpen={() => track("calculator_video_open", { calculator, video: "tracking-is-only-part" })}
             />
-            <p className="mt-2 text-xs leading-snug text-[#0F1B2A]/60">
+            <p className="mt-2 text-xs leading-snug text-[#0F1B2A]/70">
               Why accurate calorie tracking is only part of the equation
             </p>
           </div>
@@ -125,7 +125,7 @@ export function AffiliateBridge({ calculator, personal }: AffiliateBridgeProps) 
               thumbnailAlt="Watch the Gluco6 cinematic product showcase"
               onOpen={() => track("calculator_video_open", { calculator, video: "gluco6-showcase" })}
             />
-            <p className="mt-2 text-xs leading-snug text-[#0F1B2A]/60">
+            <p className="mt-2 text-xs leading-snug text-[#0F1B2A]/70">
               Gluco6: ingredients and product details
             </p>
           </div>
@@ -141,13 +141,13 @@ export function AffiliateBridge({ calculator, personal }: AffiliateBridgeProps) 
       >
         See the Gluco6 label &amp; ingredients →
       </a>
-      <p className="mt-2 text-xs leading-snug text-[#0F1B2A]/60">
+      <p className="mt-2 text-xs leading-snug text-[#0F1B2A]/70">
         Opens the official Gluco6 page, where you can see the label, ingredients and current pricing.
       </p>
-      <p className="mt-3 text-xs leading-snug text-[#0F1B2A]/50">
+      <p className="mt-3 text-xs leading-snug text-[#0F1B2A]/70">
         Affiliate disclosure: we may earn a commission if you purchase through this link, at no extra cost to you. Talk to your doctor before starting any supplement.
       </p>
-      <p className="mt-1 text-[11px] leading-snug text-[#0F1B2A]/40">
+      <p className="mt-1 text-[11px] leading-snug text-[#0F1B2A]/70">
         These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.
       </p>
     </div>

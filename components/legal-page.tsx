@@ -14,7 +14,7 @@ export function LegalPage({
       <div className="mx-auto max-w-2xl">
         <h1 className="font-serif text-3xl text-[#0F1B2A] md:text-4xl">{title}</h1>
         {updated && (
-          <p className="mt-2 font-mono text-xs uppercase tracking-[0.15em] text-[#0F1B2A]/50">
+          <p className="mt-2 font-mono text-xs uppercase tracking-[0.15em] text-[#0F1B2A]/70">
             Last updated {updated}
           </p>
         )}

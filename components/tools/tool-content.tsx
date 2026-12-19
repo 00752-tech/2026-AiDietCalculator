@@ -38,7 +38,7 @@ export function ToolContent({ slug }: { slug: ToolSlug }) {
       </section>
 
       <section>
-        <div className="overflow-x-auto rounded-xl border border-[#0F1B2A]/10 bg-white">
+        <div tabIndex={0} role="region" aria-label="Comparison table" className="overflow-x-auto rounded-xl border border-[#0F1B2A]/10 bg-white">
           <table className="w-full text-left text-sm">
             <caption className="px-4 pb-2 pt-4 text-left font-medium text-[#0F1B2A]">{c.table.title}</caption>
             <thead>
@@ -94,7 +94,7 @@ export function ToolContent({ slug }: { slug: ToolSlug }) {
                 href={src.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open source: ${src.short}`}
+                aria-label={`Open the source: ${src.short}`}
                 className="text-[#0E7C7B] underline underline-offset-4"
               >
                 Open the source
@@ -129,7 +129,7 @@ export function ToolContent({ slug }: { slug: ToolSlug }) {
         </p>
       </section>
 
-      <p className="text-xs text-[#0F1B2A]/55">
+      <p className="text-xs text-[#0F1B2A]/70">
         General information only, not medical advice. Talk to a healthcare professional for personal decisions.
       </p>
     </div>

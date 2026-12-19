@@ -61,7 +61,7 @@ export function BmiCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "metric"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               cm/kg
@@ -72,7 +72,7 @@ export function BmiCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "imperial"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               in/lbs
@@ -101,7 +101,7 @@ export function BmiCalculatorForm() {
               {result.label}
             </p>
           </div>
-          <p className="text-sm leading-relaxed text-[#0F1B2A]/60">
+          <p className="text-sm leading-relaxed text-[#0F1B2A]/70">
             BMI doesn&apos;t account for muscle mass or frame size — it&apos;s a starting point, not a diagnosis.
           </p>
           <CopyResultsButton
@@ -120,7 +120,7 @@ export function BmiCalculatorForm() {
             }}
           />
           <AffiliateBridge calculator="bmi" personal={{ bmi: result.value }} />
-          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
+          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/70 underline underline-offset-4">
             Recalculate
           </button>
         </div>
