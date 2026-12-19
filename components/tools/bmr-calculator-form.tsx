@@ -74,7 +74,7 @@ export function BmrCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "metric"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               cm/kg
@@ -85,7 +85,7 @@ export function BmrCalculatorForm() {
               className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                 units === "imperial"
                   ? "bg-[#0E7C7B] text-white"
-                  : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                  : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
               }`}
             >
               in/lbs
@@ -99,7 +99,7 @@ export function BmrCalculatorForm() {
             <div>
               <Label>Sex</Label>
               <Select items={SEX_ITEMS} value={sex} onValueChange={(v) => setSex(v as Sex)}>
-                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Sex" className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="female">Female</SelectItem>
                   <SelectItem value="male">Male</SelectItem>
@@ -126,7 +126,7 @@ export function BmrCalculatorForm() {
         <div className="space-y-6 text-center">
           <div>
             <p className="font-mono text-6xl font-light text-[#0F1B2A]">{result}</p>
-            <p className="mt-3 text-base leading-relaxed text-[#0F1B2A]/60">kcal/day at complete rest (Mifflin-St Jeor)</p>
+            <p className="mt-3 text-base leading-relaxed text-[#0F1B2A]/70">kcal/day at complete rest (Mifflin-St Jeor)</p>
           </div>
           <CopyResultsButton
             summary={`My estimated resting metabolic rate (BMR): ${result.toLocaleString("en-US")} kcal/day.`}
@@ -143,7 +143,7 @@ export function BmrCalculatorForm() {
             }}
           />
           <AffiliateBridge calculator="bmr" personal={{ bmr: result }} />
-          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/50 underline underline-offset-4">
+          <button onClick={() => setResult(null)} className="text-base text-[#0F1B2A]/70 underline underline-offset-4">
             Recalculate
           </button>
         </div>

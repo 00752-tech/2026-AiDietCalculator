@@ -101,7 +101,7 @@ export function DiagnosticTool() {
                 className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                   units === "metric"
                     ? "bg-[#0E7C7B] text-white"
-                    : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                    : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
                 }`}
               >
                 cm/kg
@@ -112,7 +112,7 @@ export function DiagnosticTool() {
                 className={`text-xs font-medium uppercase tracking-wide px-3 py-1 rounded transition-colors ${
                   units === "imperial"
                     ? "bg-[#0E7C7B] text-white"
-                    : "text-[#0F1B2A]/50 hover:text-[#0F1B2A]"
+                    : "text-[#0F1B2A]/70 hover:text-[#0F1B2A]"
                 }`}
               >
                 in/lbs
@@ -127,7 +127,7 @@ export function DiagnosticTool() {
               <div>
                 <Label>Sex</Label>
                 <Select items={SEX_ITEMS} value={sex} onValueChange={(v) => setSex(v as Sex)}>
-                  <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                  <SelectTrigger aria-label="Sex" className="w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Male</SelectItem>
                     <SelectItem value="female">Female</SelectItem>
@@ -150,7 +150,7 @@ export function DiagnosticTool() {
             <div>
               <Label>Activity level</Label>
               <Select items={ACTIVITY_ITEMS} value={activity} onValueChange={(v) => setActivity(v as Activity)}>
-                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Activity level" className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {(Object.keys(ACTIVITY_LABELS) as Activity[]).map((key) => (
                     <SelectItem key={key} value={key}>{ACTIVITY_LABELS[key]}</SelectItem>
@@ -162,14 +162,14 @@ export function DiagnosticTool() {
             <div>
               <Label>Goal</Label>
               <Select items={GOAL_ITEMS} value={goal} onValueChange={(v) => setGoal(v as Goal)}>
-                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Goal" className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="lose">Lose weight</SelectItem>
                   <SelectItem value="maintain">Maintain weight</SelectItem>
                   <SelectItem value="gain">Gain weight</SelectItem>
                 </SelectContent>
               </Select>
-              <p className="mt-1.5 text-xs text-[#0F1B2A]/60">{goalNote(goal)}</p>
+              <p className="mt-1.5 text-xs text-[#0F1B2A]/70">{goalNote(goal)}</p>
             </div>
 
             <Button
@@ -193,7 +193,7 @@ export function DiagnosticTool() {
 
             <button
               onClick={() => setResult(null)}
-              className="w-full text-center text-base text-[#0F1B2A]/50 underline underline-offset-4"
+              className="w-full text-center text-base text-[#0F1B2A]/70 underline underline-offset-4"
             >
               Run again with different numbers
             </button>

@@ -92,7 +92,7 @@ export function useRememberInputs(apply: (s: SavedInputs) => void) {
 
 export function RememberToggle({ checked, onChange }: { checked: boolean; onChange: (on: boolean) => void }) {
   return (
-    <label className="flex items-start gap-2 text-xs leading-snug text-[#0F1B2A]/60">
+    <label className="flex items-start gap-2 text-xs leading-snug text-[#0F1B2A]/70">
       <input
         type="checkbox"
         checked={checked}

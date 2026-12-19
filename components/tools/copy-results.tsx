@@ -98,7 +98,7 @@ export function CopyResultsButton({
         )}
       </div>
       {sheet && (
-        <p className="text-xs text-[#0F1B2A]/50">
+        <p className="text-xs text-[#0F1B2A]/70">
           {dl === "error" ? (
             "The download did not start in this browser. Try copying your results instead."
           ) : (

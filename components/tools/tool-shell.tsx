@@ -22,7 +22,7 @@ export function ToolShell({
   return (
     <main className="min-h-screen bg-[#F7F9FA] px-4 py-16 md:py-24">
       <div className="mx-auto max-w-xl">
-        <a href="/" className="mb-8 inline-block text-sm text-[#0F1B2A]/50 hover:text-[#0E7C7B]">
+        <a href="/" className="mb-8 inline-block text-sm text-[#0F1B2A]/70 hover:text-[#0E7C7B]">
           ← Back to home
         </a>
         <h1 className="font-serif text-3xl text-[#0F1B2A] md:text-4xl">{title}</h1>
@@ -38,7 +38,7 @@ export function ToolShell({
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-[#0F1B2A]/60 hover:text-[#0E7C7B] transition-colors"
+                className="text-sm text-[#0F1B2A]/70 hover:text-[#0E7C7B] transition-colors"
               >
                 {link.name}
               </Link>
