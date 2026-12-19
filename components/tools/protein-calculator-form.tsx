@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { PROTEIN_GOAL_ITEMS } from "@/lib/select-labels"
 import { AffiliateBridge } from "@/components/landing/affiliate-bridge"
 import { CopyResultsButton } from "@/components/tools/copy-results"
 import { inputRows } from "@/lib/sheet-inputs"
@@ -87,7 +88,7 @@ export function ProteinCalculatorForm() {
           </div>
           <div>
             <Label>Goal</Label>
-            <Select value={goal} onValueChange={(v) => setGoal(v as Goal)}>
+            <Select items={PROTEIN_GOAL_ITEMS} value={goal} onValueChange={(v) => setGoal(v as Goal)}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="lose">Lose weight</SelectItem>
