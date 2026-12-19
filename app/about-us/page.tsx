@@ -41,6 +41,8 @@ export default function AboutPage() {
         metabolism, and real needs vary from person to person.
       </p>
 
+      <p>These calculators use published equations. They do not use an AI model to produce your numbers.</p>
+
       <h2>Equations we use</h2>
       <ul>
         <li>BMR and calories: Mifflin-St Jeor, multiplied by an activity factor from 1.2 to 1.725.</li>

@@ -144,6 +144,14 @@ export const TOOL_CONTENT: Record<ToolSlug, ToolContentData> = {
         q: "What changes the calorie estimate the most?",
         a: `Within the equation, sex shifts resting calories by 166, each 10 pounds of weight by about 45, each inch of height by about 16, and each 10 years of age by 50. The activity setting multiplies the total: for the same man, sedentary is ${n(tA.sedentary)} and very active is ${n(tA.very)}.`,
       },
+      {
+        q: "Should I eat back the calories I burn exercising?",
+        a: "Usually not on top of the activity setting. The activity level already builds your typical weekly exercise into the maintenance estimate, so adding workout calories as well can count the same movement twice. Fitness-tracker calorie counts are also estimates and can be off by a wide margin. If your routine changes, change the activity level instead.",
+      },
+      {
+        q: "How often should I recalculate?",
+        a: "Recalculate when your weight, activity level or goal changes in a way you can notice, and every few weeks if you are actively changing how much you eat. In this equation each 10 pounds of weight moves the estimate by about 45 calories, so the number drifts as your weight does.",
+      },
     ],
     limits: LIMITS,
     next: {
