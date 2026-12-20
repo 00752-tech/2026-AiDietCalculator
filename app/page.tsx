@@ -5,6 +5,7 @@ import { webPageSchema } from "@/lib/schema"
 import { DiagnosticTool } from "@/components/landing/diagnostic-tool"
 import { ResourceLibrary } from "@/components/landing/resource-library"
 import { VideoLightbox } from "@/components/landing/video-lightbox"
+import { SHOW_STEPH, StephGuide } from "@/components/landing/steph-guide"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -108,8 +109,14 @@ export default function HomePage() {
 
       {/* Diagnostic Section */}
       <section id="diagnostic" className="bg-background px-4 py-12 md:py-20">
-        <div className="mx-auto max-w-2xl">
-          <div className="mb-12 text-center">
+        <div
+          className={
+            SHOW_STEPH
+              ? "mx-auto grid max-w-2xl grid-cols-1 lg:max-w-none lg:grid-cols-[42rem_17.5rem] lg:justify-center lg:gap-x-10 xl:grid-cols-[42rem_22.5rem]"
+              : "mx-auto max-w-2xl"
+          }
+        >
+          <div className="mb-12 text-center lg:col-start-1 lg:min-w-0">
             <h1 className="mb-4 font-serif text-4xl font-light leading-tight text-[#0E7C7B] md:text-5xl">
               Your Metabolic Diagnostic
             </h1>
@@ -123,6 +130,8 @@ export default function HomePage() {
               numbers. Results are estimates for general information only.
             </p>
           </div>
+
+          <StephGuide />
 
           <DiagnosticTool />
 
