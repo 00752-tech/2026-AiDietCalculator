@@ -112,11 +112,11 @@ export default function HomePage() {
         <div
           className={
             SHOW_STEPH
-              ? "mx-auto grid max-w-2xl grid-cols-1 md:max-w-none md:grid-cols-[42rem_17.5rem] md:justify-center md:gap-x-10"
+              ? "mx-auto grid max-w-2xl grid-cols-1 lg:max-w-none lg:grid-cols-[42rem_17.5rem] lg:justify-center lg:gap-x-10 xl:grid-cols-[42rem_22.5rem]"
               : "mx-auto max-w-2xl"
           }
         >
-          <div className="mb-12 text-center md:col-start-1 md:min-w-0">
+          <div className="mb-12 text-center lg:col-start-1 lg:min-w-0">
             <h1 className="mb-4 font-serif text-4xl font-light leading-tight text-[#0E7C7B] md:text-5xl">
               Your Metabolic Diagnostic
             </h1>
