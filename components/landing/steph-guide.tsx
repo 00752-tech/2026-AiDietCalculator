@@ -15,13 +15,13 @@ export function StephGuide() {
         sizes="(min-width: 1280px) 360px, (min-width: 1024px) 280px, 96px"
         width={720}
         height={960}
-        alt="Steph, a fictional calculator guide, power walking her dog Biscuit with a blank sticky note on her forehead."
+        alt="Steph and Biscuit, fictional AI generated guides for AI Diet Calculator"
         fetchPriority="high"
         decoding="async"
         className="h-auto w-24 shrink-0 rounded-lg lg:w-[280px] lg:rounded-xl xl:w-[360px]"
       />
       <figcaption className="text-xs leading-snug text-slate-600 lg:text-center lg:text-sm">
-        Steph and Biscuit, our fictional (AI-generated) calculator guides.
+        Meet Steph and Biscuit, our fictional calculator guides.
       </figcaption>
     </figure>
   )
