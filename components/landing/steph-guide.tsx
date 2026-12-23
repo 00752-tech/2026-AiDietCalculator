@@ -21,7 +21,7 @@ export function StephGuide() {
         className="h-auto w-24 shrink-0 rounded-lg lg:w-[280px] lg:rounded-xl xl:w-[360px]"
       />
       <figcaption className="text-xs leading-snug text-slate-600 lg:text-center lg:text-sm">
-        Meet Steph and Biscuit,<br />our fictional calculator guides.
+        Meet Steph and Biscuit,<br />our ai diet calculator guides.
       </figcaption>
     </figure>
   )
