@@ -63,41 +63,6 @@ const jsonLd = [
   },
 ]
 
-const METABOLIC_COMPOUNDS = [
-  {
-    name: "Sukre",
-    tag: "Featured Formula Ingredient",
-    badgeColor: "bg-amber-100 text-amber-700 border-amber-200",
-    description:
-      "A prebiotic fiber ingredient (L-arabinose) listed in the Gluco6 proprietary blend. The label gives the blend as 525 mg per capsule but does not list the amount of each ingredient in it.",
-    target: "Part of the 525 mg proprietary blend",
-  },
-  {
-    name: "TeaCrine",
-    tag: "Branded Ingredient",
-    badgeColor: "bg-purple-100 text-purple-700 border-purple-200",
-    description:
-      "A branded form of theacrine, listed in the Gluco6 proprietary blend. The label does not list its individual amount.",
-    target: "Part of the 525 mg proprietary blend",
-  },
-  {
-    name: "Gymnema Sylvestre",
-    tag: "Botanical Ingredient",
-    badgeColor: "bg-blue-100 text-blue-700 border-blue-200",
-    description:
-      "Gymnema sylvestre leaf, listed in the Gluco6 proprietary blend. The label does not list its individual amount.",
-    target: "Part of the 525 mg proprietary blend",
-  },
-  {
-    name: "Chromium",
-    tag: "Trace Mineral",
-    badgeColor: "bg-emerald-100 text-emerald-700 border-emerald-200",
-    description:
-      "Listed on its own on the label as chromium (as chromium niacinate), 1 mg per capsule.",
-    target: "1 mg per capsule, listed separately",
-  },
-]
-
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-background scroll-smooth">
@@ -210,36 +175,13 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Ingredient Grid */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {METABOLIC_COMPOUNDS.map((compound) => (
-              <div
-                key={compound.name}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div>
-                  <span
-                    className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${compound.badgeColor} mb-4`}
-                  >
-                    {compound.tag}
-                  </span>
-
-                  <h3 className="text-xl font-semibold text-slate-900 font-serif">
-                    {compound.name}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {compound.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-3 border-t border-slate-100">
-                  <p className="text-xs font-medium text-slate-500">
-                    {compound.target}
-                  </p>
-                </div>
-              </div>
-            ))}
+          {/* Compact label summary */}
+          <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-600 shadow-sm">
+            <p>
+              The label names Sukre (L-arabinose), TeaCrine and Gymnema sylvestre leaf in a 525 mg
+              proprietary blend per capsule, and does not list the amount of each ingredient in the
+              blend. Chromium (as chromium niacinate, 1 mg per capsule) is listed separately.
+            </p>
           </div>
 
           <div className="mt-8 text-center">
