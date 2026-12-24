@@ -118,7 +118,7 @@ export default function HomePage() {
         >
           <div className="mb-12 text-center lg:col-start-1 lg:min-w-0">
             <h1 className="mb-4 font-serif text-4xl font-light leading-tight text-[#0E7C7B] md:text-5xl">
-              Your Metabolic Diagnostic
+              Free AI Diet Calculator
             </h1>
             <p className="text-lg text-[#0F1B2A]/70">
               Real numbers for your body. Built on the Mifflin-St Jeor
@@ -126,8 +126,8 @@ export default function HomePage() {
               expenditure.
             </p>
             <p className="mt-4 text-base text-[#0F1B2A]/70">
-              Six free calculators estimate your calories, BMR, macros, protein, BMI and ideal weight from your own
-              numbers. Results are estimates for general information only.
+              Free, no sign-up: six calculators estimate your calories, BMR, macros, protein, BMI and ideal
+              weight from your own numbers. Results are estimates for general information only.
             </p>
           </div>
 
@@ -156,12 +156,12 @@ export default function HomePage() {
           </p>
           <ul className="mt-6 space-y-4">
             {[
-              ["BMR Calculator", "/tools/bmr-calculator", "The calories your body is estimated to use at rest."],
-              ["Calorie Calculator", "/tools/calorie-calculator", "Your estimated daily maintenance calories and a target for your goal."],
-              ["Macro Calculator", "/tools/macro-calculator", "Grams of protein, fat and carbohydrate for your calorie target."],
-              ["Protein Calculator", "/tools/protein-calculator", "A daily protein estimate from your weight and goal."],
-              ["BMI Calculator", "/tools/bmi-calculator", "Your height-to-weight ratio, for context."],
-              ["Ideal Weight Calculator", "/tools/ideal-weight-calculator", "A formula-based weight reference for your height."],
+              ["BMR Calculator", "/tools/bmr-calculator", "Find the calories your body is estimated to use at rest, using the Mifflin-St Jeor equation."],
+              ["Calorie Calculator", "/tools/calorie-calculator", "Estimate your daily maintenance calories from your activity level, plus a target for losing, maintaining or gaining weight."],
+              ["Macro Calculator", "/tools/macro-calculator", "Turn your calorie target into daily grams of protein, fat and carbohydrate."],
+              ["Protein Calculator", "/tools/protein-calculator", "Get a daily protein estimate from your weight and goal."],
+              ["BMI Calculator", "/tools/bmi-calculator", "Check your height-to-weight ratio (BMI) for general context, not a diagnosis."],
+              ["Ideal Weight Calculator", "/tools/ideal-weight-calculator", "See formula-based reference weights for your height, such as the Devine formula."],
             ].map(([name, href, line]) => (
               <li key={href}>
                 <Link href={href} className="font-medium text-[#0E7C7B] underline underline-offset-4">
@@ -297,6 +297,106 @@ export default function HomePage() {
             </p>
 
           </div>
+        </div>
+      </section>
+
+      {/* How it works and FAQ */}
+      <section id="how-it-works" className="bg-background px-4 py-12 md:py-16">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="font-serif text-3xl font-normal text-[#0E7C7B]">
+            How the AI Diet Calculator works
+          </h2>
+          <p className="mt-3 text-sm text-slate-600 md:text-base">
+            The &ldquo;AI&rdquo; in our name means automated: the calculators apply published
+            equations to your numbers instantly. They are not a chatbot or a trained AI model, and
+            the same inputs always give the same estimate.
+          </p>
+
+          <h3 className="mt-8 font-serif text-xl font-semibold text-slate-900">
+            1. Resting energy (BMR)
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            We use the Mifflin-St Jeor equation: 10 &times; weight (kg) + 6.25 &times; height (cm)
+            &minus; 5 &times; age, then +5 for men or &minus;161 for women.
+          </p>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+            2. Maintenance calories
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            Your BMR is multiplied by an activity factor: sedentary 1.2, light 1.375, moderate
+            1.55, very active 1.725.
+          </p>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+            3. Your calorie target
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            To lose weight the target is maintenance minus 500 calories, with a floor of 1,200 (or
+            your maintenance, if that is lower). To gain, it is maintenance plus 300.
+          </p>
+
+          <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-serif text-xl font-semibold text-slate-900">Worked example</h3>
+            <p className="mt-2 text-sm text-slate-600 md:text-base">
+              A 30-year-old man, 5&prime;11&Prime; (180 cm), 176 lb (80 kg), with a desk job:
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600 md:text-base">
+              <li>BMR is about 1,780 calories a day.</li>
+              <li>Sedentary maintenance is 1,780 &times; 1.2, about 2,136 calories.</li>
+              <li>A weight-loss target is 2,136 &minus; 500, about 1,636 calories, above the 1,200 floor.</li>
+            </ul>
+            <p className="mt-2 text-xs text-slate-600">
+              Example only. Results are estimates for general information, not medical advice.
+            </p>
+          </div>
+
+          <h2 className="mt-12 font-serif text-3xl font-normal text-[#0E7C7B]">
+            AI diet calculator FAQ
+          </h2>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+            How accurate is an AI diet calculator?
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            It gives an estimate, not a measurement. Mifflin-St Jeor is a widely used equation, but
+            real needs vary with muscle mass, activity and other factors. Treat the result as a
+            starting point, not medical advice.
+          </p>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+            What formula does this calculator use?
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            The Mifflin-St Jeor equation (Mifflin and colleagues, 1990) for resting energy, then a
+            standard activity multiplier for maintenance calories.
+          </p>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+            How is my calorie target for weight loss calculated?
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            Maintenance calories minus 500, never below 1,200 calories (or your maintenance, if it
+            is lower). Large changes in eating are not right for everyone, so talk to a doctor or
+            registered dietitian first if you have a medical condition.
+          </p>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+            What is the difference between BMR, maintenance calories and macros?
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            BMR is the energy your body is estimated to use at rest. Maintenance calories add your
+            activity on top. Macros split a calorie target into grams of protein, fat and
+            carbohydrate.
+          </p>
+
+          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+            How often should I recalculate my numbers?
+          </h3>
+          <p className="mt-2 text-sm text-slate-600 md:text-base">
+            Whenever your weight, activity level or goal changes noticeably, since each of them feeds
+            the result.
+          </p>
         </div>
       </section>
 
