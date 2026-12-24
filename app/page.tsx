@@ -9,9 +9,9 @@ import { SHOW_STEPH, StephGuide } from "@/components/landing/steph-guide"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  title: "AI Diet Calculator — Metabolic Diagnostic Hub",
+  title: "AI Diet Calculator — Free Calorie, BMR & Macro Calculator",
   description:
-    "Free calculators for your daily calories, BMR, BMI, protein and macros. Results are estimates, for general information only.",
+    "Free AI diet calculator using the Mifflin-St Jeor equation. Get daily calories, BMR, macros, protein, BMI and ideal weight in seconds. No sign-up.",
 }
 
 const baseUrl =
