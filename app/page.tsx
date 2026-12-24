@@ -254,7 +254,7 @@ export default function HomePage() {
             the same inputs always give the same estimate.
           </p>
 
-          <h3 className="mt-8 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-8 font-sans text-lg font-semibold text-slate-900">
             1. Resting energy (BMR)
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
@@ -262,7 +262,7 @@ export default function HomePage() {
             &minus; 5 &times; age, then +5 for men or &minus;161 for women.
           </p>
 
-          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-6 font-sans text-lg font-semibold text-slate-900">
             2. Maintenance calories
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
@@ -270,7 +270,7 @@ export default function HomePage() {
             1.55, very active 1.725.
           </p>
 
-          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-6 font-sans text-lg font-semibold text-slate-900">
             3. Your calorie target
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
@@ -279,7 +279,7 @@ export default function HomePage() {
           </p>
 
           <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="font-serif text-xl font-semibold text-slate-900">Worked example</h3>
+            <h3 className="font-sans text-lg font-semibold text-slate-900">Worked example</h3>
             <p className="mt-2 text-sm text-slate-600 md:text-base">
               A 30-year-old man, 5&prime;11&Prime; (180 cm), 176 lb (80 kg), with a desk job:
             </p>
@@ -297,7 +297,7 @@ export default function HomePage() {
             AI diet calculator FAQ
           </h2>
 
-          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-6 font-sans text-lg font-semibold text-slate-900">
             How accurate is an AI diet calculator?
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
@@ -306,7 +306,7 @@ export default function HomePage() {
             starting point, not medical advice.
           </p>
 
-          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-6 font-sans text-lg font-semibold text-slate-900">
             What formula does this calculator use?
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
@@ -314,7 +314,7 @@ export default function HomePage() {
             standard activity multiplier for maintenance calories.
           </p>
 
-          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-6 font-sans text-lg font-semibold text-slate-900">
             How is my calorie target for weight loss calculated?
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
@@ -323,7 +323,7 @@ export default function HomePage() {
             registered dietitian first if you have a medical condition.
           </p>
 
-          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-6 font-sans text-lg font-semibold text-slate-900">
             What is the difference between BMR, maintenance calories and macros?
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
@@ -332,7 +332,7 @@ export default function HomePage() {
             carbohydrate.
           </p>
 
-          <h3 className="mt-6 font-serif text-xl font-semibold text-slate-900">
+          <h3 className="mt-6 font-sans text-lg font-semibold text-slate-900">
             How often should I recalculate my numbers?
           </h3>
           <p className="mt-2 text-sm text-slate-600 md:text-base">
